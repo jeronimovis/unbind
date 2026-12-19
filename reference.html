@@ -1,10 +1,11 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Unbind – Guide</title>
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link href="assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,t='dark',A=['#CCFF00','#8B9BFF','#FFC72C','#3DD9F0','#FF4F9A'],a=0;try{t=localStorage.getItem('unbind-theme')||'dark';a=+localStorage.getItem('unbind-accent')||0}catch(e){}r.dataset.theme=t;r.style.setProperty('--accent',A[a]||A[0])})();</script>
 <style>
 :root{
@@ -175,325 +176,337 @@ footer a{color:var(--ink)}
 </head>
 <body>
 <div class="top"><div class="top-in">
-  <a class="brand" href="index.html" aria-label="Open Unbind">
-    <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="var(--accent)"/><g fill="#121314"><rect x="12" y="10" width="11" height="44"/><rect x="26.5" y="10" width="11" height="44"/><rect x="41" y="10" width="11" height="44"/></g></svg>
-    <svg class="wm" viewBox="0 0 274 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h14v50h16V0h14v64H0ZM52 64V0h14l16 34V0h14v64H82L66 30v34ZM104 0h34l10 10v14l-6 8 6 8v14l-10 10H104ZM118 13v12h14V13ZM118 39v12h14V39ZM156 0h14v64H156ZM178 64V0h14l16 34V0h14v64H208L192 30v34ZM230 0h30l14 14v36L260 64H230ZM244 14v36h12l4-4V18l-4-4Z"/></svg>
-    <small>Guide</small>
-  </a>
-  <span class="sp"></span>
-  <a class="tb acc" href="index.html">Open<span class="hide-s"> Unbind</span></a>
-  <button class="tb" type="button" id="theme">Light mode</button>
+<a aria-label="Open Unbind" class="brand" href="index.html">
+<svg aria-hidden="true" class="ic" viewbox="0 0 64 64"><rect fill="var(--accent)" height="64" width="64"></rect><g fill="#121314"><rect height="44" width="11" x="12" y="10"></rect><rect height="44" width="11" x="26.5" y="10"></rect><rect height="44" width="11" x="41" y="10"></rect></g></svg>
+<svg aria-hidden="true" class="wm" viewbox="0 0 274 64"><path d="M0 0h14v50h16V0h14v64H0ZM52 64V0h14l16 34V0h14v64H82L66 30v34ZM104 0h34l10 10v14l-6 8 6 8v14l-10 10H104ZM118 13v12h14V13ZM118 39v12h14V39ZM156 0h14v64H156ZM178 64V0h14l16 34V0h14v64H208L192 30v34ZM230 0h30l14 14v36L260 64H230ZM244 14v36h12l4-4V18l-4-4Z" fill="currentColor" fill-rule="evenodd"></path></svg>
+<small data-es="Guía">Guide</small>
+</a>
+<span class="sp"></span>
+<a class="tb acc" data-es='Abrir&lt;span class="hide-s"&gt; Unbind&lt;/span&gt;' href="index.html">Open<span class="hide-s"> Unbind</span></a>
+<button class="tb" id="langBtn" type="button">Español</button>
+<button class="tb" id="theme" type="button">Light mode</button>
 </div></div>
-
 <div class="wrap">
 <main>
-  <header class="hero">
-    <p class="kicker">Guide · EPUB · Word · PDF</p>
-    <h1>Get <span class="hl">one story</span> out of a book</h1>
-    <p class="dek">Unbind opens a book, lists its chapters and stories, and saves the one you want as a PDF, plain text, Markdown or web page. It all happens inside your browser: the book stays on your computer.</p>
-    <ul class="toc">
-      <li><a href="#start">Quick start</a></li>
-      <li><a href="#books">Which books work</a></li>
-      <li><a href="#ocr">Scans and OCR</a></li>
-      <li><a href="#find">Find the story</a></li>
-      <li><a href="#save">Save it</a></li>
-      <li><a href="#formats">The four formats</a></li>
-      <li><a href="#settings">Settings</a></li>
-      <li><a href="#problems">Problems</a></li>
-    </ul>
-  </header>
-
-  <!-- ============ quick start ============ -->
-  <section class="sec" id="start">
-    <div class="sec-h"><span class="num">01</span><h2>Quick start</h2><small>one story in three clicks</small></div>
-    <div class="grid">
-      <div class="card">
-        <div class="art"><div class="dropz ring cur"><b>Drop an EPUB, Word or PDF file here</b><span>or click to choose a file</span></div></div>
-        <h3><span class="n">1</span>Open the book</h3>
-        <p>Drag the book onto the page, or click the dashed box and choose it. Unbind reads it and shows its title, author and parts.</p>
-      </div>
-      <div class="card">
-        <div class="art">
-          <div class="mini" style="max-width:170px">
-            <div class="row dim"><span class="cb"></span><span class="t">Part one</span></div>
-            <div class="row"><span class="cb on"></span><span class="t">The raft</span></div>
-            <div class="row on ring cur"><span class="cb on"></span><span class="t">The boy</span></div>
-            <div class="row"><span class="cb on"></span><span class="t">The river</span></div>
-          </div>
-          <div class="paper"><div class="pt">The boy</div><p style="text-indent:0">The boy came down to the river every morning before the others woke.</p><p>He counted the boats and named them.</p></div>
-        </div>
-        <h3><span class="n">2</span>Find the story</h3>
-        <p>Click a row to read it in the preview. Check the first lines: that’s the quickest way to see you have the right one.</p>
-      </div>
-      <div class="card">
-        <div class="art" style="gap:18px">
-          <div class="mini" style="max-width:150px"><div class="row on" style="flex-wrap:wrap"><span class="cb on"></span><span class="t">The boy</span><span class="fmts" style="margin-top:6px"><i class="hit ring cur">pdf</i><i>txt</i><i>md</i><i>html</i></span></div></div>
-          <span class="arrow">→</span>
-          <div><div class="file"><b>.pdf</b></div><span class="cap">02 The boy.pdf</span></div>
-        </div>
-        <h3><span class="n">3</span>Save it</h3>
-        <p>Click <b>pdf</b>, <b>txt</b>, <b>md</b> or <b>html</b> on the story’s row. The file goes to your Downloads folder.</p>
-      </div>
-    </div>
-    <div class="tip"><p>That’s all you need for one story. The rest of this guide is for books that split oddly, scanned PDFs, and saving several stories at once.</p></div>
-  </section>
-
-  <!-- ============ books ============ -->
-  <section class="sec" id="books">
-    <div class="sec-h"><span class="num">02</span><h2>Which books work</h2><small>three kinds of file</small></div>
-    <div class="grid">
-      <div class="card">
-        <div class="art stripes"><div><div class="file"><b>.epub</b></div><span class="cap">ebook</span></div></div>
-        <span class="badge best">Best results</span>
-        <h3>EPUB</h3>
-        <p>The usual ebook format. Unbind uses the book’s own table of contents, so chapters and stories come out with their titles, italics and bold.</p>
-      </div>
-      <div class="card">
-        <div class="art stripes"><div><div class="file"><b>.docx</b></div><span class="cap">Word document</span></div></div>
-        <span class="badge ok">Good</span>
-        <h3>Word</h3>
-        <p>Works best when titles use Word’s Heading styles. Without them, Unbind looks for big or bold lines, or a word you choose.</p>
-      </div>
-      <div class="card">
-        <div class="art stripes"><div><div class="file"><b>.pdf</b></div><span class="cap">PDF</span></div></div>
-        <span class="badge dep">Depends on the PDF</span>
-        <h3>PDF</h3>
-        <p>Works when the PDF has text you can select. Scanned books are pictures of pages: read <a href="#ocr">Scans and OCR</a> before you start. Opening PDFs needs an internet connection.</p>
-      </div>
-    </div>
-    <div class="tip"><p><b>Locked books.</b> Many ebooks from online stores are locked with DRM. Unbind can only open DRM-free files, such as books from publishers that sell them unlocked, your own documents, or public-domain books.</p></div>
-  </section>
-
-  <!-- ============ OCR ============ -->
-  <section class="sec warnsec" id="ocr">
-    <div class="sec-h"><span class="num">03</span><h2>Scans and OCR</h2><small>read this before you use a scanned PDF</small></div>
-    <div class="alert">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 38 36H2z" fill="var(--accent)" stroke="var(--edge)" stroke-width="3" stroke-linejoin="miter"/><rect x="18" y="14" width="4" height="12" fill="#121314"/><rect x="18" y="29" width="4" height="4" fill="#121314"/></svg>
-      <div>
-        <p><b>Text made with OCR often has mistakes.</b> Unbind copies the text exactly as it is in the file, mistakes included, and it can’t tell a misread word from a correct one.</p>
-        <p>Always read the story you saved before you print it, share it or hand it to students.</p>
-      </div>
-    </div>
-    <div class="grid two">
-      <div class="card">
-        <div class="art" style="gap:30px">
-          <div><div class="textpg"><b style="display:block;text-align:center;font-size:10px;margin-bottom:5px">The boy</b><mark>The boy came down to the river</mark> every morning before the others woke. He counted the boats and named them.</div><span class="lbl">Text PDF</span></div>
-          <div><div class="scan"></div><span class="lbl bad">Scanned PDF</span></div>
-        </div>
-        <h3>Text or pictures?</h3>
-        <p>A scanned book is a stack of photos of its pages. Unbind reads text, so a scan with no text gives the message <b>“This PDF has no selectable text.”</b></p>
-        <p><b>To check:</b> open the PDF in any PDF viewer and try to select a sentence with the mouse. If the words highlight one by one, the PDF has text.</p>
-      </div>
-      <div class="card">
-        <div class="art" style="flex-direction:column;gap:8px">
-          <div class="plain" style="width:240px">modern  → <em>rnodern</em>
+<header class="hero">
+<p class="kicker" data-es="Guía · EPUB · Word · PDF">Guide · EPUB · Word · PDF</p>
+<h1 data-es='Sacá &lt;span class="hl"&gt;un cuento&lt;/span&gt; de un libro'>Get <span class="hl">one story</span> out of a book</h1>
+<p class="dek" data-es="Unbind abre un libro, muestra sus capítulos y cuentos, y guarda el que elijas como PDF, texto plano, Markdown o página web. Todo pasa dentro de tu navegador: el libro se queda en tu computadora.">Unbind opens a book, lists its chapters and stories, and saves the one you want as a PDF, plain text, Markdown or web page. It all happens inside your browser: the book stays on your computer.</p>
+<ul class="toc">
+<li data-es='&lt;a href="#start"&gt;Para empezar&lt;/a&gt;'><a href="#start">Quick start</a></li>
+<li data-es='&lt;a href="#books"&gt;Qué libros sirven&lt;/a&gt;'><a href="#books">Which books work</a></li>
+<li data-es='&lt;a href="#ocr"&gt;Escaneos y OCR&lt;/a&gt;'><a href="#ocr">Scans and OCR</a></li>
+<li data-es='&lt;a href="#find"&gt;Encontrar el cuento&lt;/a&gt;'><a href="#find">Find the story</a></li>
+<li data-es='&lt;a href="#save"&gt;Guardarlo&lt;/a&gt;'><a href="#save">Save it</a></li>
+<li data-es='&lt;a href="#formats"&gt;Los cuatro formatos&lt;/a&gt;'><a href="#formats">The four formats</a></li>
+<li data-es='&lt;a href="#settings"&gt;Ajustes&lt;/a&gt;'><a href="#settings">Settings</a></li>
+<li data-es='&lt;a href="#problems"&gt;Problemas&lt;/a&gt;'><a href="#problems">Problems</a></li>
+</ul>
+</header>
+<!-- ============ quick start ============ -->
+<section class="sec" id="start">
+<div class="sec-h"><span class="num">01</span><h2 data-es="Para empezar">Quick start</h2><small data-es="un cuento en tres clics">one story in three clicks</small></div>
+<div class="grid">
+<div class="card">
+<div class="art"><div class="dropz ring cur"><b data-es="Soltá acá un archivo EPUB, Word o PDF">Drop an EPUB, Word or PDF file here</b><span data-es="o hacé clic para elegirlo">or click to choose a file</span></div></div>
+<h3 data-es='&lt;span class="n"&gt;1&lt;/span&gt;Abrí el libro'><span class="n">1</span>Open the book</h3>
+<p data-es="Arrastrá el libro a la página, o hacé clic en el recuadro punteado y elegilo. Unbind lo lee y muestra el título, el autor y las partes.">Drag the book onto the page, or click the dashed box and choose it. Unbind reads it and shows its title, author and parts.</p>
+</div>
+<div class="card">
+<div class="art">
+<div class="mini" style="max-width:170px">
+<div class="row dim"><span class="cb"></span><span class="t" data-es="Parte uno">Part one</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="La balsa">The raft</span></div>
+<div class="row on ring cur"><span class="cb on"></span><span class="t" data-es="El niño">The boy</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="El río">The river</span></div>
+</div>
+<div class="paper"><div class="pt" data-es="El niño">The boy</div><p data-es="El niño bajaba al río todas las mañanas, antes de que los demás se despertaran." style="text-indent:0">The boy came down to the river every morning before the others woke.</p><p data-es="Contaba los botes y les ponía nombre.">He counted the boats and named them.</p></div>
+</div>
+<h3 data-es='&lt;span class="n"&gt;2&lt;/span&gt;Encontrá el cuento'><span class="n">2</span>Find the story</h3>
+<p data-es="Hacé clic en una fila para leerla en la vista previa. Mirá las primeras líneas: es la forma más rápida de confirmar que es el cuento correcto.">Click a row to read it in the preview. Check the first lines: that’s the quickest way to see you have the right one.</p>
+</div>
+<div class="card">
+<div class="art" style="gap:18px">
+<div class="mini" style="max-width:150px"><div class="row on" style="flex-wrap:wrap"><span class="cb on"></span><span class="t" data-es="El niño">The boy</span><span class="fmts" style="margin-top:6px"><i class="hit ring cur">pdf</i><i>txt</i><i>md</i><i>html</i></span></div></div>
+<span class="arrow">→</span>
+<div><div class="file"><b>.pdf</b></div><span class="cap" data-es="02 El niño.pdf">02 The boy.pdf</span></div>
+</div>
+<h3 data-es='&lt;span class="n"&gt;3&lt;/span&gt;Guardalo'><span class="n">3</span>Save it</h3>
+<p data-es="Hacé clic en &lt;b&gt;pdf&lt;/b&gt;, &lt;b&gt;txt&lt;/b&gt;, &lt;b&gt;md&lt;/b&gt; o &lt;b&gt;html&lt;/b&gt; en la fila del cuento. El archivo va a tu carpeta de Descargas.">Click <b>pdf</b>, <b>txt</b>, <b>md</b> or <b>html</b> on the story’s row. The file goes to your Downloads folder.</p>
+</div>
+</div>
+<div class="tip"><p data-es="Eso es todo lo que hace falta para un cuento. El resto de esta guía sirve para libros que se dividen raro, PDF escaneados y para guardar varios cuentos a la vez.">That’s all you need for one story. The rest of this guide is for books that split oddly, scanned PDFs, and saving several stories at once.</p></div>
+</section>
+<!-- ============ books ============ -->
+<section class="sec" id="books">
+<div class="sec-h"><span class="num">02</span><h2 data-es="Qué libros sirven">Which books work</h2><small data-es="tres tipos de archivo">three kinds of file</small></div>
+<div class="grid">
+<div class="card">
+<div class="art stripes"><div><div class="file"><b>.epub</b></div><span class="cap" data-es="libro electrónico">ebook</span></div></div>
+<span class="badge best" data-es="Los mejores resultados">Best results</span>
+<h3>EPUB</h3>
+<p data-es="El formato habitual de los libros electrónicos. Unbind usa el índice del propio libro, así que los capítulos y cuentos salen con sus títulos, cursivas y negritas.">The usual ebook format. Unbind uses the book’s own table of contents, so chapters and stories come out with their titles, italics and bold.</p>
+</div>
+<div class="card">
+<div class="art stripes"><div><div class="file"><b>.docx</b></div><span class="cap" data-es="documento de Word">Word document</span></div></div>
+<span class="badge ok" data-es="Bien">Good</span>
+<h3>Word</h3>
+<p data-es="Funciona mejor cuando los títulos usan los estilos de Título de Word. Si no los tiene, Unbind busca líneas grandes o en negrita, o una palabra que elijas.">Works best when titles use Word’s Heading styles. Without them, Unbind looks for big or bold lines, or a word you choose.</p>
+</div>
+<div class="card">
+<div class="art stripes"><div><div class="file"><b>.pdf</b></div><span class="cap">PDF</span></div></div>
+<span class="badge dep" data-es="Depende del PDF">Depends on the PDF</span>
+<h3>PDF</h3>
+<p data-es='Funciona cuando el PDF tiene texto que se puede seleccionar. Los libros escaneados son fotos de páginas: leé &lt;a href="#ocr"&gt;Escaneos y OCR&lt;/a&gt; antes de empezar. Abrir PDF necesita conexión a internet.'>Works when the PDF has text you can select. Scanned books are pictures of pages: read <a href="#ocr">Scans and OCR</a> before you start. Opening PDFs needs an internet connection.</p>
+</div>
+</div>
+<div class="tip"><p data-es="&lt;b&gt;Libros bloqueados.&lt;/b&gt; Muchos libros electrónicos de tiendas en línea vienen bloqueados con DRM. Unbind solo abre archivos sin DRM, como libros de editoriales que los venden desbloqueados, tus propios documentos o libros de dominio público."><b>Locked books.</b> Many ebooks from online stores are locked with DRM. Unbind can only open DRM-free files, such as books from publishers that sell them unlocked, your own documents, or public-domain books.</p></div>
+</section>
+<!-- ============ OCR ============ -->
+<section class="sec warnsec" id="ocr">
+<div class="sec-h"><span class="num">03</span><h2 data-es="Escaneos y OCR">Scans and OCR</h2><small data-es="leé esto antes de usar un PDF escaneado">read this before you use a scanned PDF</small></div>
+<div class="alert">
+<svg aria-hidden="true" viewbox="0 0 40 40"><path d="M20 3 38 36H2z" fill="var(--accent)" stroke="var(--edge)" stroke-linejoin="miter" stroke-width="3"></path><rect fill="#121314" height="12" width="4" x="18" y="14"></rect><rect fill="#121314" height="4" width="4" x="18" y="29"></rect></svg>
+<div>
+<p data-es="&lt;b&gt;El texto hecho con OCR suele tener errores.&lt;/b&gt; Unbind copia el texto tal como está en el archivo, con errores incluidos, y no puede distinguir una palabra mal leída de una correcta."><b>Text made with OCR often has mistakes.</b> Unbind copies the text exactly as it is in the file, mistakes included, and it can’t tell a misread word from a correct one.</p>
+<p data-es="Leé siempre el cuento que guardaste antes de imprimirlo, compartirlo o dárselo a tus alumnos.">Always read the story you saved before you print it, share it or hand it to students.</p>
+</div>
+</div>
+<div class="grid two">
+<div class="card">
+<div class="art" style="gap:30px">
+<div><div class="textpg" data-es='&lt;b style="display:block;text-align:center;font-size:10px;margin-bottom:5px"&gt;El niño&lt;/b&gt;&lt;mark&gt;El niño bajaba al río&lt;/mark&gt; todas las mañanas, antes de que los demás se despertaran. Contaba los botes y les ponía nombre.'><b style="display:block;text-align:center;font-size:10px;margin-bottom:5px">The boy</b><mark>The boy came down to the river</mark> every morning before the others woke. He counted the boats and named them.</div><span class="lbl" data-es="PDF con texto">Text PDF</span></div>
+<div><div class="scan"></div><span class="lbl bad" data-es="PDF escaneado">Scanned PDF</span></div>
+</div>
+<h3 data-es="¿Texto o fotos?">Text or pictures?</h3>
+<p data-es="Un libro escaneado es una pila de fotos de sus páginas. Unbind lee texto, así que un escaneo sin texto da el mensaje &lt;b&gt;“Este PDF no tiene texto seleccionable”&lt;/b&gt;.">A scanned book is a stack of photos of its pages. Unbind reads text, so a scan with no text gives the message <b>“This PDF has no selectable text.”</b></p>
+<p data-es="&lt;b&gt;Para comprobarlo:&lt;/b&gt; abrí el PDF en cualquier visor de PDF y tratá de seleccionar una oración con el mouse. Si las palabras se marcan una por una, el PDF tiene texto."><b>To check:</b> open the PDF in any PDF viewer and try to select a sentence with the mouse. If the words highlight one by one, the PDF has text.</p>
+</div>
+<div class="card">
+<div class="art" style="flex-direction:column;gap:8px">
+<div class="plain" style="width:240px">modern  → <em>rnodern</em>
 Illinois → <em>1llinois</em>
 niño     → <em>nino</em>
 extraor- → <em>extraor- dinario</em>
 dinario</div>
-        </div>
-        <h3>What OCR does</h3>
-        <p>OCR (optical character recognition) is software that turns photos of pages into text. Many scanned PDFs already went through it, so they open in Unbind, and the words look fine at first sight. Small misreadings hide inside them.</p>
-      </div>
-    </div>
+</div>
+<h3 data-es="Qué hace el OCR">What OCR does</h3>
+<p data-es="El OCR (reconocimiento óptico de caracteres) es un programa que convierte fotos de páginas en texto. Muchos PDF escaneados ya pasaron por él, así que se abren en Unbind y a primera vista las palabras se ven bien. Adentro se esconden pequeños errores de lectura.">OCR (optical character recognition) is software that turns photos of pages into text. Many scanned PDFs already went through it, so they open in Unbind, and the words look fine at first sight. Small misreadings hide inside them.</p>
+</div>
+</div>
+<h4 data-es="Errores de OCR comunes">Common OCR mistakes to look for</h4>
+<table class="ocr">
+<thead><tr><th data-es="Problema">Problem</th><th data-es="Ejemplo">Example</th><th data-es="Qué hacer">What to do</th></tr></thead>
+<tbody>
+<tr><td data-es="Letras parecidas">Letters that look alike</td><td class="m" data-es="&lt;s&gt;rn&lt;/s&gt; por m · &lt;s&gt;1&lt;/s&gt; o &lt;s&gt;I&lt;/s&gt; por l · &lt;s&gt;0&lt;/s&gt; por O"><s>rn</s> for m · <s>1</s> or <s>I</s> for l · <s>0</s> for O</td><td data-es="Buscá palabras raras en el texto, sobre todo nombres.">Search the text for strange words, especially names.</td></tr>
+<tr><td data-es="Tildes perdidas o cambiadas">Accents dropped or changed</td><td class="m" data-es="ni&lt;s&gt;n&lt;/s&gt;o por niño · &lt;s&gt;e&lt;/s&gt; por é">ni<s>n</s>o for niño · <s>e</s> for é</td><td data-es="Revisá las palabras con á é í ó ú ñ ü.">Check words with á é í ó ú ñ ü.</td></tr>
+<tr><td data-es="Palabras cortadas al final de línea">Words split at line ends</td><td class="m">extraor<s>- </s>dinario</td><td data-es="Unbind une la mayoría. Buscá guiones que hayan quedado.">Unbind joins most of them. Look for leftover hyphens.</td></tr>
+<tr><td data-es="Números de página y encabezados en el cuento">Page numbers and headers in the story</td><td class="m" data-es="…el río &lt;s&gt;47 EL NIÑO&lt;/s&gt; y después…">…the river <s>47 THE BOY</s> and then…</td><td data-es="Unbind quita los encabezados repetidos que encuentra. Borrá los que queden.">Unbind removes repeated headers it finds. Delete any that stay.</td></tr>
+<tr><td data-es="Cursivas y negritas perdidas">Italics and bold lost</td><td class="m" data-es="&lt;s&gt;Ulises&lt;/s&gt; → &lt;ins&gt;Ulises&lt;/ins&gt; en letra normal"><s>Ulysses</s> → <ins>Ulysses</ins> in plain type</td><td data-es="Volvé a marcarlas donde importan, por ejemplo en títulos.">Add the emphasis back where it matters, such as titles.</td></tr>
+<tr><td data-es="Columnas, notas o epígrafes mezclados">Columns, notes or captions mixed in</td><td class="m" data-es="dos columnas leídas como una sola línea">two columns read as one line</td><td data-es="Usá &lt;b&gt;Rangos de páginas&lt;/b&gt; y revisá el orden de los párrafos.">Use <b>Page ranges</b> and check the order of the paragraphs.</td></tr>
+</tbody>
+</table>
+<div class="tip"><p data-es="&lt;b&gt;Lo mejor:&lt;/b&gt; si el libro existe en EPUB, usá el EPUB. Su texto viene de la editorial y no necesita OCR."><b>Best option:</b> if the book exists as an EPUB, use the EPUB. Its text comes from the publisher and needs no OCR.</p><p data-es="&lt;b&gt;¿Solo fotos?&lt;/b&gt; Pasá primero el PDF por una herramienta de OCR (muchos programas de PDF traen una), después abrí el PDF nuevo en Unbind y revisá el resultado."><b>Only pictures?</b> Run the PDF through an OCR tool first (many PDF apps include one), then open the new PDF in Unbind and check the result.</p></div>
+</section>
+<!-- ============ find ============ -->
+<section class="sec" id="find">
+<div class="sec-h"><span class="num">04</span><h2 data-es="Encontrar el cuento">Find the story</h2><small data-es="las opciones de “Dividir por”">the “List by” options</small></div>
+<p class="lead" data-es="Unbind divide el libro de la forma que mejor le va al archivo. Si la lista se ve mal, probá otra opción en &lt;b&gt;Dividir por&lt;/b&gt;. Cambiar de opción no borra nada.">Unbind splits the book in the way that suits the file. If the list looks wrong, try another option under <b>List by</b>. Nothing is lost when you switch.</p>
+<div class="grid">
+<div class="card">
+<div class="art"><div class="mini"><div class="hd" data-es='DIVIDIR POR &lt;span class="seg" style="margin-left:4px"&gt;&lt;i class="on"&gt;Índice&lt;/i&gt;&lt;i&gt;Archivos&lt;/i&gt;&lt;/span&gt;'>LIST BY <span class="seg" style="margin-left:4px"><i class="on">Contents</i><i>Book files</i></span></div>
+<div class="row dim"><span class="cb"></span><span class="t" data-es="Parte uno">Part one</span><span class="w" data-es="título">heading</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="La balsa" style="padding-left:10px">The raft</span><span class="w" data-es="2.135 pal.">2,135 w</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="El niño" style="padding-left:10px">The boy</span><span class="w" data-es="1.083 pal.">1,083 w</span></div></div></div>
+<h3 data-es="Índice · Marcadores">Contents · Bookmarks</h3>
+<p data-es="El índice del propio libro (EPUB) o sus marcadores (PDF). Probá esto primero: da los títulos del autor.">The book’s own table of contents (EPUB) or bookmarks (PDF). Try this first: it gives the author’s titles.</p>
+</div>
+<div class="card">
+<div class="art"><div class="mini"><div class="hd" data-es='DIVIDIR POR &lt;span class="seg" style="margin-left:4px"&gt;&lt;i class="on"&gt;Títulos&lt;/i&gt;&lt;i&gt;Grandes o negrita&lt;/i&gt;&lt;/span&gt;'>LIST BY <span class="seg" style="margin-left:4px"><i class="on">Headings</i><i>Big or bold</i></span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="LA BALSA" style="font-size:14px;font-weight:900">THE RAFT</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="EL NIÑO" style="font-size:14px;font-weight:900">THE BOY</span></div></div></div>
+<h3 data-es="Títulos · Títulos grandes">Headings · Big headings</h3>
+<p data-es="&lt;b&gt;Títulos&lt;/b&gt; usa los estilos de Título de Word. &lt;b&gt;Títulos grandes&lt;/b&gt; (PDF) y &lt;b&gt;Líneas grandes o en negrita&lt;/b&gt; (Word) toman como títulos las líneas cortas grandes o en negrita."><b>Headings</b> uses Word’s Heading styles. <b>Big headings</b> (PDF) and <b>Big or bold lines</b> (Word) treat large or bold short lines as titles.</p>
+</div>
+<div class="card">
+<div class="art"><div class="mini" style="padding:12px"><div class="fld" data-es='DIVIDIR DONDE UNA LÍNEA EMPIEZA CON &lt;span class="in ring"&gt;Capítulo&lt;/span&gt;'>SPLIT WHERE A LINE STARTS WITH <span class="in ring">Chapter</span></div><div class="row" style="margin-top:10px"><span class="cb on"></span><span class="t" data-es="Capítulo 1. La balsa">Chapter 1. The raft</span></div><div class="row"><span class="cb on"></span><span class="t" data-es="Capítulo 2. El niño">Chapter 2. The boy</span></div></div></div>
+<h3 data-es="Empieza con…">Starts with…</h3>
+<p data-es="Escribí una palabra, como &lt;i&gt;Capítulo&lt;/i&gt; o &lt;i&gt;Chapter&lt;/i&gt;, y tocá &lt;b&gt;Aplicar&lt;/b&gt;. Cada línea corta que empiece con ella pasa a ser un título. Las mayúsculas dan igual.">Type a word, such as <i>Chapter</i> or <i>Capítulo</i>, and press <b>Apply</b>. Every short line that starts with it becomes a title. Capital letters don’t matter.</p>
+</div>
+<div class="card">
+<div class="art"><div class="mini" style="padding:12px"><div class="fld" data-es='PÁGINAS &lt;span class="in ring"&gt;12-30, 31-&lt;/span&gt;'>PAGES <span class="in ring">12-30, 31-</span></div><div class="row" style="margin-top:10px"><span class="cb on"></span><span class="t" data-es="Páginas 12–30">Pages 12–30</span></div><div class="row"><span class="cb on"></span><span class="t" data-es="Páginas 31–197">Pages 31–197</span></div></div></div>
+<h3 data-es="Rangos de páginas">Page ranges</h3>
+<p data-es="Solo PDF. Escribí las páginas del cuento, por ejemplo &lt;b&gt;12-30&lt;/b&gt;. Separá varios cuentos con comas. &lt;b&gt;31-&lt;/b&gt; significa de la página 31 al final.">PDF only. Type the pages of the story, such as <b>12-30</b>. Separate several stories with commas. <b>31-</b> means page 31 to the end.</p>
+</div>
+<div class="card">
+<div class="art"><div class="mini"><div class="hd" data-es='DIVIDIR POR &lt;span class="seg" style="margin-left:4px"&gt;&lt;i&gt;Índice&lt;/i&gt;&lt;i class="on"&gt;Archivos&lt;/i&gt;&lt;/span&gt;'>LIST BY <span class="seg" style="margin-left:4px"><i>Contents</i><i class="on">Book files</i></span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="capitulo-01">chapter-01</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="capitulo-02">chapter-02</span></div></div></div>
+<h3 data-es="Archivos del libro">Book files</h3>
+<p data-es="Solo EPUB. Un EPUB está hecho de varios archivos chicos, muchas veces uno por capítulo. Usá esto cuando el índice falta o está mal.">EPUB only. An EPUB is made of several small files, often one per chapter. Use this when the table of contents is missing or wrong.</p>
+</div>
+<div class="card">
+<div class="art"><div class="mini">
+<div class="row dim"><span class="cb"></span><span class="t">Cuentos</span><span class="w" data-es="título">heading</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="Texto inicial">Opening text</span><span class="w" data-es="46 pal.">46 w</span></div>
+<div class="row"><span class="cb on"></span><span class="t" data-es="La balsa">The raft</span><span class="w" data-es="2.135 pal.">2,135 w</span></div></div></div>
+<h3 data-es="Filas grises y “Texto inicial”">Grey rows and “Opening text”</h3>
+<p data-es="Una fila gris marcada &lt;b&gt;título&lt;/b&gt; no tiene texto propio, como el título de una parte: su texto está en las filas de abajo. &lt;b&gt;Texto inicial&lt;/b&gt; reúne las páginas anteriores al primer título.">A grey row marked <b>heading</b> has no text of its own, such as a part title: its text belongs to the rows below. <b>Opening text</b> holds any pages before the first title.</p>
+</div>
+</div>
+<h4 data-es="Opciones para cada tipo de archivo">Options for each kind of file</h4>
+<table class="tbl">
+<thead><tr><th data-es="Archivo">File</th><th data-es="Índice / Marcadores">Contents / Bookmarks</th><th data-es="Títulos">Headings</th><th data-es="Líneas grandes">Big lines</th><th data-es="Empieza con…">Starts with…</th><th data-es="Rangos de páginas">Page ranges</th><th data-es="Archivos del libro">Book files</th></tr></thead>
+<tbody>
+<tr><td>EPUB</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="tick">✓</td></tr>
+<tr><td>Word</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td></tr>
+<tr><td>PDF</td><td class="tick">✓</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td></tr>
+</tbody>
+</table>
+</section>
+<!-- ============ save ============ -->
+<section class="sec" id="save">
+<div class="sec-h"><span class="num">05</span><h2 data-es="Guardarlo">Save it</h2><small data-es="un cuento, varios, o todos en un archivo">one story, several, or all in one file</small></div>
+<div class="grid">
+<div class="card">
+<div class="art"><div class="mini" style="max-width:250px"><div class="row on"><span class="cb on"></span><span class="t" data-es="El niño">The boy</span><span class="fmts"><i>pdf</i><i class="hit ring cur">txt</i><i>md</i><i>html</i></span></div><div class="row"><span class="cb on"></span><span class="t" data-es="El río">The river</span><span class="fmts"><i>pdf</i><i>txt</i><i>md</i><i>html</i></span></div></div></div>
+<h3 data-es='&lt;span class="n"&gt;A&lt;/span&gt;Un cuento'><span class="n">A</span>One story</h3>
+<p data-es="Los cuatro botones de cada fila guardan ese cuento en ese formato, sin importar lo que esté elegido arriba.">The four buttons on each row save that story in that format, whatever is selected above.</p>
+</div>
+<div class="card">
+<div class="art" style="flex-direction:column;gap:14px"><div class="fld" data-es='FORMATO &lt;span class="seg"&gt;&lt;i class="on"&gt;.pdf&lt;/i&gt;&lt;i&gt;.txt&lt;/i&gt;&lt;i&gt;.md&lt;/i&gt;&lt;i&gt;.html&lt;/i&gt;&lt;/span&gt;&lt;span class="bigbtn ring cur"&gt;Descargar .zip (12)&lt;/span&gt;'>FORMAT <span class="seg"><i class="on">.pdf</i><i>.txt</i><i>.md</i><i>.html</i></span><span class="bigbtn ring cur">Download .zip (12)</span></div></div>
+<h3 data-es='&lt;span class="n"&gt;B&lt;/span&gt;Varios cuentos'><span class="n">B</span>Several stories</h3>
+<p data-es="Marcá los cuentos, elegí un formato y hacé clic en &lt;b&gt;Descargar .zip&lt;/b&gt;. Recibís una carpeta con un archivo numerado por cuento. &lt;b&gt;Con texto&lt;/b&gt; marca todos los cuentos; &lt;b&gt;Ninguno&lt;/b&gt; borra las marcas.">Tick the stories, choose a format and click <b>Download .zip</b>. You get one folder with a numbered file per story. <b>With text</b> ticks every story; <b>None</b> clears the ticks.</p>
+</div>
+<div class="card">
+<div class="art" style="gap:16px"><span class="bigbtn g ring cur" data-es="Unir en un archivo" style="white-space:normal;max-width:110px;text-align:center">Merge into one file</span><span class="arrow">→</span><div><div class="file"><b>.pdf</b></div><span class="cap" data-es="Título del libro.pdf">Book title.pdf</span></div></div>
+<h3 data-es='&lt;span class="n"&gt;C&lt;/span&gt;Todo en un archivo'><span class="n">C</span>All in one file</h3>
+<p data-es="&lt;b&gt;Unir en un archivo&lt;/b&gt; junta los cuentos marcados en un solo archivo. En un PDF cada cuento empieza en una página nueva; una página web lleva un índice con enlaces."><b>Merge into one file</b> joins the ticked stories into a single file. In a PDF each story starts on a new page; a web page gets a clickable contents list.</p>
+</div>
+</div>
+<div class="cols" style="margin-top:20px">
+<div class="box">
+<h3 data-es="Agregar título">Add title at top</h3>
+<p data-es="Pone el título del cuento al principio del archivo. Si el cuento ya empieza con su título, Unbind no lo repite.">Puts the story’s title at the start of the file. If the story already begins with its title, Unbind won’t repeat it.</p>
+</div>
+<div class="box">
+<h3 data-es="Agregar autor">Add author</h3>
+<p data-es="Pone el nombre del autor debajo del título. El recuadro de al lado empieza con el nombre que figura en el libro; podés corregirlo o escribir otro.">Puts the author’s name under the title. The box beside it starts with the name found in the book; you can correct it or type another one.</p>
+</div>
+</div>
+<div class="tip"><p data-es="&lt;b&gt;Los nombres de archivo&lt;/b&gt; empiezan con el número del cuento en la lista, así quedan en el orden del libro: &lt;b&gt;07 El niño.pdf&lt;/b&gt;."><b>File names</b> start with the story’s number in the list, so the files stay in book order: <b>07 The boy.pdf</b>.</p></div>
+</section>
+<!-- ============ formats ============ -->
+<section class="sec" id="formats">
+<div class="sec-h"><span class="num">06</span><h2 data-es="Los cuatro formatos">The four formats</h2><small data-es="elegí el que va con el destino del cuento">pick the one that fits where the story is going</small></div>
+<div class="grid four">
+<div class="card">
+<div class="art"><div class="paper big"><div class="pt" data-es="El niño">The boy</div><div class="pa">Ana Pérez</div><p data-es="El niño bajaba al río todas las mañanas, antes de que los demás se despertaran." style="text-indent:0">The boy came down to the river every morning before the others woke.</p><p data-es="Contaba los botes y les ponía nombre.">He counted the boats and named them.</p><div class="pn">1</div></div></div>
+<h3>.pdf</h3>
+<p data-es="Páginas A5 con texto estilo libro y números de página. Para imprimir o leer en el celular o la tablet. Para hacerlo necesita conexión a internet.">A5 pages with book-style text and page numbers. For printing, or for reading on a phone or tablet. Needs an internet connection to make.</p>
+</div>
+<div class="card">
+<div class="art"><div class="plain" data-es="El niño
 
-    <h4>Common OCR mistakes to look for</h4>
-    <table class="ocr">
-      <thead><tr><th>Problem</th><th>Example</th><th>What to do</th></tr></thead>
-      <tbody>
-        <tr><td>Letters that look alike</td><td class="m"><s>rn</s> for m · <s>1</s> or <s>I</s> for l · <s>0</s> for O</td><td>Search the text for strange words, especially names.</td></tr>
-        <tr><td>Accents dropped or changed</td><td class="m">ni<s>n</s>o for niño · <s>e</s> for é</td><td>Check words with á é í ó ú ñ ü.</td></tr>
-        <tr><td>Words split at line ends</td><td class="m">extraor<s>- </s>dinario</td><td>Unbind joins most of them. Look for leftover hyphens.</td></tr>
-        <tr><td>Page numbers and headers in the story</td><td class="m">…the river <s>47 THE BOY</s> and then…</td><td>Unbind removes repeated headers it finds. Delete any that stay.</td></tr>
-        <tr><td>Italics and bold lost</td><td class="m"><s>Ulysses</s> → <ins>Ulysses</ins> in plain type</td><td>Add the emphasis back where it matters, such as titles.</td></tr>
-        <tr><td>Columns, notes or captions mixed in</td><td class="m">two columns read as one line</td><td>Use <b>Page ranges</b> and check the order of the paragraphs.</td></tr>
-      </tbody>
-    </table>
-    <div class="tip"><p><b>Best option:</b> if the book exists as an EPUB, use the EPUB. Its text comes from the publisher and needs no OCR.</p><p><b>Only pictures?</b> Run the PDF through an OCR tool first (many PDF apps include one), then open the new PDF in Unbind and check the result.</p></div>
-  </section>
+Ana Pérez
 
-  <!-- ============ find ============ -->
-  <section class="sec" id="find">
-    <div class="sec-h"><span class="num">04</span><h2>Find the story</h2><small>the “List by” options</small></div>
-    <p class="lead">Unbind splits the book in the way that suits the file. If the list looks wrong, try another option under <b>List by</b>. Nothing is lost when you switch.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="art"><div class="mini"><div class="hd">LIST BY <span class="seg" style="margin-left:4px"><i class="on">Contents</i><i>Book files</i></span></div>
-          <div class="row dim"><span class="cb"></span><span class="t">Part one</span><span class="w">heading</span></div>
-          <div class="row"><span class="cb on"></span><span class="t" style="padding-left:10px">The raft</span><span class="w">2,135 w</span></div>
-          <div class="row"><span class="cb on"></span><span class="t" style="padding-left:10px">The boy</span><span class="w">1,083 w</span></div></div></div>
-        <h3>Contents · Bookmarks</h3>
-        <p>The book’s own table of contents (EPUB) or bookmarks (PDF). Try this first: it gives the author’s titles.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="mini"><div class="hd">LIST BY <span class="seg" style="margin-left:4px"><i class="on">Headings</i><i>Big or bold</i></span></div>
-          <div class="row"><span class="cb on"></span><span class="t" style="font-size:14px;font-weight:900">THE RAFT</span></div>
-          <div class="row"><span class="cb on"></span><span class="t" style="font-size:14px;font-weight:900">THE BOY</span></div></div></div>
-        <h3>Headings · Big headings</h3>
-        <p><b>Headings</b> uses Word’s Heading styles. <b>Big headings</b> (PDF) and <b>Big or bold lines</b> (Word) treat large or bold short lines as titles.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="mini" style="padding:12px"><div class="fld">SPLIT WHERE A LINE STARTS WITH <span class="in ring">Chapter</span></div><div class="row" style="margin-top:10px"><span class="cb on"></span><span class="t">Chapter 1. The raft</span></div><div class="row"><span class="cb on"></span><span class="t">Chapter 2. The boy</span></div></div></div>
-        <h3>Starts with…</h3>
-        <p>Type a word, such as <i>Chapter</i> or <i>Capítulo</i>, and press <b>Apply</b>. Every short line that starts with it becomes a title. Capital letters don’t matter.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="mini" style="padding:12px"><div class="fld">PAGES <span class="in ring">12-30, 31-</span></div><div class="row" style="margin-top:10px"><span class="cb on"></span><span class="t">Pages 12–30</span></div><div class="row"><span class="cb on"></span><span class="t">Pages 31–197</span></div></div></div>
-        <h3>Page ranges</h3>
-        <p>PDF only. Type the pages of the story, such as <b>12-30</b>. Separate several stories with commas. <b>31-</b> means page 31 to the end.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="mini"><div class="hd">LIST BY <span class="seg" style="margin-left:4px"><i>Contents</i><i class="on">Book files</i></span></div>
-          <div class="row"><span class="cb on"></span><span class="t">chapter-01</span></div>
-          <div class="row"><span class="cb on"></span><span class="t">chapter-02</span></div></div></div>
-        <h3>Book files</h3>
-        <p>EPUB only. An EPUB is made of several small files, often one per chapter. Use this when the table of contents is missing or wrong.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="mini">
-          <div class="row dim"><span class="cb"></span><span class="t">Cuentos</span><span class="w">heading</span></div>
-          <div class="row"><span class="cb on"></span><span class="t">Opening text</span><span class="w">46 w</span></div>
-          <div class="row"><span class="cb on"></span><span class="t">The raft</span><span class="w">2,135 w</span></div></div></div>
-        <h3>Grey rows and “Opening text”</h3>
-        <p>A grey row marked <b>heading</b> has no text of its own, such as a part title: its text belongs to the rows below. <b>Opening text</b> holds any pages before the first title.</p>
-      </div>
-    </div>
-    <h4>Options for each kind of file</h4>
-    <table class="tbl">
-      <thead><tr><th>File</th><th>Contents / Bookmarks</th><th>Headings</th><th>Big lines</th><th>Starts with…</th><th>Page ranges</th><th>Book files</th></tr></thead>
-      <tbody>
-        <tr><td>EPUB</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="tick">✓</td></tr>
-        <tr><td>Word</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td></tr>
-        <tr><td>PDF</td><td class="tick">✓</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td></tr>
-      </tbody>
-    </table>
-  </section>
+El niño bajaba al río todas las mañanas.
 
-  <!-- ============ save ============ -->
-  <section class="sec" id="save">
-    <div class="sec-h"><span class="num">05</span><h2>Save it</h2><small>one story, several, or all in one file</small></div>
-    <div class="grid">
-      <div class="card">
-        <div class="art"><div class="mini" style="max-width:250px"><div class="row on"><span class="cb on"></span><span class="t">The boy</span><span class="fmts"><i>pdf</i><i class="hit ring cur">txt</i><i>md</i><i>html</i></span></div><div class="row"><span class="cb on"></span><span class="t">The river</span><span class="fmts"><i>pdf</i><i>txt</i><i>md</i><i>html</i></span></div></div></div>
-        <h3><span class="n">A</span>One story</h3>
-        <p>The four buttons on each row save that story in that format, whatever is selected above.</p>
-      </div>
-      <div class="card">
-        <div class="art" style="flex-direction:column;gap:14px"><div class="fld">FORMAT <span class="seg"><i class="on">.pdf</i><i>.txt</i><i>.md</i><i>.html</i></span><span class="bigbtn ring cur">Download .zip (12)</span></div></div>
-        <h3><span class="n">B</span>Several stories</h3>
-        <p>Tick the stories, choose a format and click <b>Download .zip</b>. You get one folder with a numbered file per story. <b>With text</b> ticks every story; <b>None</b> clears the ticks.</p>
-      </div>
-      <div class="card">
-        <div class="art" style="gap:16px"><span class="bigbtn g ring cur" style="white-space:normal;max-width:110px;text-align:center">Merge into one file</span><span class="arrow">→</span><div><div class="file"><b>.pdf</b></div><span class="cap">Book title.pdf</span></div></div>
-        <h3><span class="n">C</span>All in one file</h3>
-        <p><b>Merge into one file</b> joins the ticked stories into a single file. In a PDF each story starts on a new page; a web page gets a clickable contents list.</p>
-      </div>
-    </div>
-    <div class="cols" style="margin-top:20px">
-      <div class="box">
-        <h3>Add title at top</h3>
-        <p>Puts the story’s title at the start of the file. If the story already begins with its title, Unbind won’t repeat it.</p>
-      </div>
-      <div class="box">
-        <h3>Add author</h3>
-        <p>Puts the author’s name under the title. The box beside it starts with the name found in the book; you can correct it or type another one.</p>
-      </div>
-    </div>
-    <div class="tip"><p><b>File names</b> start with the story’s number in the list, so the files stay in book order: <b>07 The boy.pdf</b>.</p></div>
-  </section>
-
-  <!-- ============ formats ============ -->
-  <section class="sec" id="formats">
-    <div class="sec-h"><span class="num">06</span><h2>The four formats</h2><small>pick the one that fits where the story is going</small></div>
-    <div class="grid four">
-      <div class="card">
-        <div class="art"><div class="paper big"><div class="pt">The boy</div><div class="pa">Ana Pérez</div><p style="text-indent:0">The boy came down to the river every morning before the others woke.</p><p>He counted the boats and named them.</p><div class="pn">1</div></div></div>
-        <h3>.pdf</h3>
-        <p>A5 pages with book-style text and page numbers. For printing, or for reading on a phone or tablet. Needs an internet connection to make.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="plain">The boy
+Contaba los botes.">The boy
 
 Ana Pérez
 
 The boy came down to the river every morning.
 
 He counted the boats.</div></div>
-        <h3>.txt</h3>
-        <p>Plain text with no formatting. Opens in any app on any device, and pastes cleanly anywhere.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="plain"># The boy
+<h3>.txt</h3>
+<p data-es="Texto plano sin formato. Se abre en cualquier aplicación y dispositivo, y se pega limpio en cualquier lado.">Plain text with no formatting. Opens in any app on any device, and pastes cleanly anywhere.</p>
+</div>
+<div class="card">
+<div class="art"><div class="plain" data-es="# El niño
+
+&lt;em&gt;*Ana Pérez*&lt;/em&gt;
+
+El niño bajaba al &lt;em&gt;*río*&lt;/em&gt; todas las mañanas.
+
+Contaba los botes."># The boy
 
 <em>*Ana Pérez*</em>
 
 The boy came down to the <em>*river*</em> every morning.
 
 He counted the boats.</div></div>
-        <h3>.md</h3>
-        <p>Markdown: plain text that keeps headings, <i>italics</i> and <b>bold</b> with simple marks. For note apps, writing tools and text readers.</p>
-      </div>
-      <div class="card">
-        <div class="art"><div class="paper big"><div class="pt">The boy</div><div class="pa">Ana Pérez</div><p class="first">The boy came down to the river every morning before the others woke.</p><p>He counted the boats.</p></div></div>
-        <h3>.html</h3>
-        <p>A web page that opens in any browser, with a drop cap, justified text and a light and dark switch. Easy to send or put online.</p>
-      </div>
-    </div>
-    <div class="tip"><p><b>The preview matches the format:</b> with .pdf or .html chosen it shows the page look; with .txt or .md it shows the plain text you’ll get.</p><p>PDFs use a built-in font that covers Spanish, English and other Western European languages. Letters from other alphabets, such as Greek or Cyrillic, show as <b>?</b>. Use .html, .txt or .md for those.</p></div>
-  </section>
-
-  <!-- ============ settings ============ -->
-  <section class="sec" id="settings">
-    <div class="sec-h"><span class="num">07</span><h2>Settings</h2><small>the buttons at the top of Unbind</small></div>
-    <div class="grid">
-      <div class="card">
-        <div class="art"><span class="bigbtn g">Español</span><span class="bigbtn g">English</span></div>
-        <h3>Language</h3>
-        <p>Unbind starts in English or Spanish, following your browser. The language button switches, and Unbind remembers your choice.</p>
-      </div>
-      <div class="card">
-        <div class="art"><span class="bigbtn g">Light mode</span><span class="bigbtn g">Dark mode</span></div>
-        <h3>Light and dark</h3>
-        <p>Unbind starts dark. The theme button switches to light. This guide follows the same choice.</p>
-      </div>
-      <div class="card">
-        <div class="art" style="flex-direction:column"><div class="swatches"><i style="background:#CCFF00"></i><i style="background:#8B9BFF"></i><i style="background:#FFC72C"></i><i style="background:#3DD9F0"></i><i style="background:#FF4F9A"></i></div><p style="margin:10px 0 0;font-family:var(--mono);font-size:12px"><kbd>Alt</kbd> + <kbd>T</kbd></p></div>
-        <h3>Accent colour</h3>
-        <p>Five colours: neon lime, periwinkle, hazard yellow, electric cyan and hot magenta. Click the small square button or press <kbd>Alt</kbd> + <kbd>T</kbd> to go to the next one.</p>
-      </div>
-    </div>
-    <div class="tip"><p><b>Your book stays with you.</b> Unbind runs inside your browser and sends the book nowhere. The internet is only used to load the tools that open and make PDFs.</p></div>
-  </section>
-
-  <!-- ============ problems ============ -->
-  <section class="sec" id="problems">
-    <div class="sec-h"><span class="num">08</span><h2>If something goes wrong</h2></div>
-    <table class="tbl">
-      <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
-      <tbody>
-        <tr><td>“This PDF has no selectable text”</td><td>The PDF is a scan. Run it through an OCR tool first, then check the text carefully. See <a href="#ocr">Scans and OCR</a>.</td></tr>
-        <tr><td>“This EPUB is DRM-protected”</td><td>The book is locked by the store that sold it. Unbind only opens DRM-free books.</td></tr>
-        <tr><td>“Couldn’t load the PDF reader” or “PDF maker”</td><td>Opening PDFs and saving as .pdf need an internet connection. EPUB and Word files, and the other formats, work offline.</td></tr>
-        <tr><td>A story is cut in two, or two stories are joined</td><td>Try another option under <b>List by</b>. For PDFs, <b>Page ranges</b> always works if you know the pages.</td></tr>
-        <tr><td>The list has many grey rows</td><td>The book’s contents include titles with no text of their own, such as part titles or cover words. Ignore them: the stories are the white rows.</td></tr>
-        <tr><td>Strange words or missing accents</td><td>The text came from OCR. Correct the words in the saved file before you use it.</td></tr>
-        <tr><td>Page numbers or the book title appear inside the story</td><td>Unbind removes headers that repeat on many pages. Delete the ones that stay in the saved file.</td></tr>
-        <tr><td>The title appears twice</td><td>Untick <b>Add title at top</b>.</td></tr>
-        <tr><td><b>?</b> instead of some letters in a PDF</td><td>Those letters are outside the PDF font. Save the story as .html, .txt or .md instead.</td></tr>
-        <tr><td>Nothing happens when you drop a file</td><td>Unbind opens .epub, .docx and .pdf files. Older Word files (.doc) need to be saved as .docx first.</td></tr>
-      </tbody>
-    </table>
-  </section>
+<h3>.md</h3>
+<p data-es="Markdown: texto plano que conserva títulos, &lt;i&gt;cursivas&lt;/i&gt; y &lt;b&gt;negritas&lt;/b&gt; con marcas simples. Para aplicaciones de notas, herramientas de escritura y lectores de texto.">Markdown: plain text that keeps headings, <i>italics</i> and <b>bold</b> with simple marks. For note apps, writing tools and text readers.</p>
+</div>
+<div class="card">
+<div class="art"><div class="paper big"><div class="pt" data-es="El niño">The boy</div><div class="pa">Ana Pérez</div><p class="first" data-es="El niño bajaba al río todas las mañanas, antes de que los demás se despertaran.">The boy came down to the river every morning before the others woke.</p><p data-es="Contaba los botes.">He counted the boats.</p></div></div>
+<h3>.html</h3>
+<p data-es="Una página web que se abre en cualquier navegador, con letra capital, texto justificado y un botón de modo claro y oscuro. Fácil de mandar o subir a internet.">A web page that opens in any browser, with a drop cap, justified text and a light and dark switch. Easy to send or put online.</p>
+</div>
+</div>
+<div class="tip"><p data-es="&lt;b&gt;La vista previa sigue al formato:&lt;/b&gt; con .pdf o .html muestra el aspecto de la página; con .txt o .md muestra el texto plano que vas a obtener."><b>The preview matches the format:</b> with .pdf or .html chosen it shows the page look; with .txt or .md it shows the plain text you’ll get.</p><p data-es="Los PDF usan una fuente incorporada que cubre el español, el inglés y otros idiomas de Europa occidental. Las letras de otros alfabetos, como el griego o el cirílico, aparecen como &lt;b&gt;?&lt;/b&gt;. Para esos casos usá .html, .txt o .md.">PDFs use a built-in font that covers Spanish, English and other Western European languages. Letters from other alphabets, such as Greek or Cyrillic, show as <b>?</b>. Use .html, .txt or .md for those.</p></div>
+</section>
+<!-- ============ settings ============ -->
+<section class="sec" id="settings">
+<div class="sec-h"><span class="num">07</span><h2 data-es="Ajustes">Settings</h2><small data-es="los botones de arriba de Unbind">the buttons at the top of Unbind</small></div>
+<div class="grid">
+<div class="card">
+<div class="art"><span class="bigbtn g">Español</span><span class="bigbtn g">English</span></div>
+<h3 data-es="Idioma">Language</h3>
+<p data-es="Unbind arranca en inglés o en español, según tu navegador. El botón de idioma lo cambia, y Unbind recuerda tu elección.">Unbind starts in English or Spanish, following your browser. The language button switches, and Unbind remembers your choice.</p>
+</div>
+<div class="card">
+<div class="art"><span class="bigbtn g" data-es="Modo claro">Light mode</span><span class="bigbtn g" data-es="Modo oscuro">Dark mode</span></div>
+<h3 data-es="Claro y oscuro">Light and dark</h3>
+<p data-es="Unbind arranca en modo oscuro. El botón de tema lo pasa a claro. Esta guía sigue la misma elección.">Unbind starts dark. The theme button switches to light. This guide follows the same choice.</p>
+</div>
+<div class="card">
+<div class="art" style="flex-direction:column"><div class="swatches"><i style="background:#CCFF00"></i><i style="background:#8B9BFF"></i><i style="background:#FFC72C"></i><i style="background:#3DD9F0"></i><i style="background:#FF4F9A"></i></div><p style="margin:10px 0 0;font-family:var(--mono);font-size:12px"><kbd>Alt</kbd> + <kbd>T</kbd></p></div>
+<h3 data-es="Color de acento">Accent colour</h3>
+<p data-es="Cinco colores: lima neón, lavanda, amarillo obra, cian eléctrico y magenta. Hacé clic en el botón del cuadradito o apretá &lt;kbd&gt;Alt&lt;/kbd&gt; + &lt;kbd&gt;T&lt;/kbd&gt; para pasar al siguiente.">Five colours: neon lime, periwinkle, hazard yellow, electric cyan and hot magenta. Click the small square button or press <kbd>Alt</kbd> + <kbd>T</kbd> to go to the next one.</p>
+</div>
+</div>
+<div class="tip"><p data-es="&lt;b&gt;Tu libro se queda con vos.&lt;/b&gt; Unbind funciona dentro de tu navegador y no manda el libro a ningún lado. Internet solo se usa para cargar las herramientas que abren y crean PDF."><b>Your book stays with you.</b> Unbind runs inside your browser and sends the book nowhere. The internet is only used to load the tools that open and make PDFs.</p></div>
+</section>
+<!-- ============ problems ============ -->
+<section class="sec" id="problems">
+<div class="sec-h"><span class="num">08</span><h2 data-es="Si algo sale mal">If something goes wrong</h2></div>
+<table class="tbl">
+<thead><tr><th data-es="Problema">Problem</th><th data-es="Qué hacer">What to do</th></tr></thead>
+<tbody>
+<tr><td data-es="“Este PDF no tiene texto seleccionable”">“This PDF has no selectable text”</td><td data-es='El PDF es un escaneo. Pasalo primero por una herramienta de OCR y después revisá bien el texto. Mirá &lt;a href="#ocr"&gt;Escaneos y OCR&lt;/a&gt;.'>The PDF is a scan. Run it through an OCR tool first, then check the text carefully. See <a href="#ocr">Scans and OCR</a>.</td></tr>
+<tr><td data-es="“Este EPUB tiene DRM”">“This EPUB is DRM-protected”</td><td data-es="El libro está bloqueado por la tienda que lo vendió. Unbind solo abre libros sin DRM.">The book is locked by the store that sold it. Unbind only opens DRM-free books.</td></tr>
+<tr><td data-es="“No se pudo cargar el lector de PDF” o “el generador de PDF”">“Couldn’t load the PDF reader” or “PDF maker”</td><td data-es="Abrir PDF y guardar como .pdf necesitan conexión a internet. Los archivos EPUB y Word, y los otros formatos, funcionan sin conexión.">Opening PDFs and saving as .pdf need an internet connection. EPUB and Word files, and the other formats, work offline.</td></tr>
+<tr><td data-es="Un cuento está cortado en dos, o dos cuentos están juntos">A story is cut in two, or two stories are joined</td><td data-es="Probá otra opción en &lt;b&gt;Dividir por&lt;/b&gt;. En los PDF, &lt;b&gt;Rangos de páginas&lt;/b&gt; siempre funciona si sabés las páginas.">Try another option under <b>List by</b>. For PDFs, <b>Page ranges</b> always works if you know the pages.</td></tr>
+<tr><td data-es="La lista tiene muchas filas grises">The list has many grey rows</td><td data-es="El índice del libro incluye títulos sin texto propio, como títulos de partes o palabras de la tapa. Ignoralos: los cuentos son las filas blancas.">The book’s contents include titles with no text of their own, such as part titles or cover words. Ignore them: the stories are the white rows.</td></tr>
+<tr><td data-es="Palabras raras o tildes que faltan">Strange words or missing accents</td><td data-es="El texto viene de un OCR. Corregí las palabras en el archivo guardado antes de usarlo.">The text came from OCR. Correct the words in the saved file before you use it.</td></tr>
+<tr><td data-es="Aparecen números de página o el título del libro dentro del cuento">Page numbers or the book title appear inside the story</td><td data-es="Unbind quita los encabezados que se repiten en muchas páginas. Borrá los que queden en el archivo guardado.">Unbind removes headers that repeat on many pages. Delete the ones that stay in the saved file.</td></tr>
+<tr><td data-es="El título aparece dos veces">The title appears twice</td><td data-es="Desmarcá &lt;b&gt;Agregar título&lt;/b&gt;.">Untick <b>Add title at top</b>.</td></tr>
+<tr><td data-es="&lt;b&gt;?&lt;/b&gt; en lugar de algunas letras en un PDF"><b>?</b> instead of some letters in a PDF</td><td data-es="Esas letras no están en la fuente del PDF. Guardá el cuento como .html, .txt o .md.">Those letters are outside the PDF font. Save the story as .html, .txt or .md instead.</td></tr>
+<tr><td data-es="No pasa nada al soltar un archivo">Nothing happens when you drop a file</td><td data-es="Unbind abre archivos .epub, .docx y .pdf. Los archivos de Word viejos (.doc) hay que guardarlos primero como .docx.">Unbind opens .epub, .docx and .pdf files. Older Word files (.doc) need to be saved as .docx first.</td></tr>
+</tbody>
+</table>
+</section>
 </main>
 </div>
-
-<footer>Unbind · by Jerónimo Visñovezky · <a href="index.html">Open Unbind</a></footer>
-
+<footer data-es='Unbind · de Jerónimo Visñovezky · &lt;a href="index.html"&gt;Abrir Unbind&lt;/a&gt;'>Unbind · by Jerónimo Visñovezky · <a href="index.html">Open Unbind</a></footer>
 <script>
 (function(){
-  var r=document.documentElement,b=document.getElementById('theme');
-  function label(){b.textContent=r.dataset.theme==='light'?'Dark mode':'Light mode'}
-  label();
+  var r=document.documentElement,b=document.getElementById('theme'),lb=document.getElementById('langBtn'),L='en';
+  try{L=localStorage.getItem('unbind-lang')}catch(e){}
+  if(L!=='en'&&L!=='es') L=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';
+  function label(){var light=r.dataset.theme==='light';b.textContent=L==='es'?(light?'Modo oscuro':'Modo claro'):(light?'Dark mode':'Light mode')}
+  function apply(){
+    r.lang=L;
+    document.querySelectorAll('[data-es]').forEach(function(el){if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=L==='es'?el.dataset.es:el.dataset.en});
+    document.title=L==='es'?'Unbind – Guía':'Unbind – Guide';
+    lb.textContent=L==='es'?'English':'Español';
+    lb.setAttribute('aria-label',L==='es'?'Switch to English':'Cambiar a español');
+    label();
+  }
+  apply();
+  lb.addEventListener('click',function(){L=L==='es'?'en':'es';try{localStorage.setItem('unbind-lang',L)}catch(e){}apply()});
   b.addEventListener('click',function(){var t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('unbind-theme',t)}catch(e){}label()});
 })();
 </script>
