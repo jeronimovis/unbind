@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 64" width="358" height="64"><title>Unbind</title>
+<style>.w{fill:#1C1D1E}@media (prefers-color-scheme:dark){.w{fill:#E3E1DC}}</style>
+<rect width="64" height="64" fill="#CCFF00"/><g fill="#121314"><rect x="12" y="10" width="11" height="44"/><rect x="26.5" y="10" width="11" height="44"/><rect x="41" y="10" width="11" height="44"/></g>
+<path class="w" fill-rule="evenodd" transform="translate(84 0)" d="M0 0h14v50h16V0h14v64H0ZM52 64V0h14l16 34V0h14v64H82L66 30v34ZM104 0h34l10 10v14l-6 8 6 8v14l-10 10H104ZM118 13v12h14V13ZM118 39v12h14V39ZM156 0h14v64H156ZM178 64V0h14l16 34V0h14v64H208L192 30v34ZM230 0h30l14 14v36L260 64H230ZM244 14v36h12l4-4V18l-4-4Z"/></svg>

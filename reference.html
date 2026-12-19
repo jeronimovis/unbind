@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbind – Guide</title>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script>(function(){var r=document.documentElement,t='dark',A=['#CCFF00','#8B9BFF','#FFC72C','#3DD9F0','#FF4F9A'],a=0;try{t=localStorage.getItem('unbind-theme')||'dark';a=+localStorage.getItem('unbind-accent')||0}catch(e){}r.dataset.theme=t;r.style.setProperty('--accent',A[a]||A[0])})();</script>
+<style>
+:root{
+  --accent:#CCFF00;
+  --sans:"Helvetica Neue","Arial Narrow",Arial,system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Charter","Georgia","Times New Roman",serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blotch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --onacc:#121314;
+}
+[data-theme="light"]{--bg:#c9c7c2;--slab:#d8d6d1;--slab2:#bfbcb6;--ink:#1e1e1c;--muted:#55534f;--line:#9e9b95;--edge:#1e1e1c;--acctext:color-mix(in srgb,var(--accent) 42%,#1e1e1c);--grainop:.5;--shadow:rgba(0,0,0,.28);--warn:#b3261e}
+[data-theme="dark"]{--bg:#2a2b2c;--slab:#353637;--slab2:#232425;--ink:#e3e1dc;--muted:#a09d97;--line:#4b4c4d;--edge:#0f1011;--acctext:var(--accent);--grainop:.65;--shadow:rgba(0,0,0,.6);--warn:#ff7b6e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:var(--blotch),var(--grain);opacity:var(--grainop);mix-blend-mode:multiply;z-index:0}
+[data-theme="dark"] body::before{mix-blend-mode:overlay}
+a{color:var(--acctext)}
+b,strong{font-weight:800}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px 60px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--slab);border-bottom:3px solid var(--edge);box-shadow:0 6px 0 var(--shadow)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand .ic{width:34px;height:34px;display:block}
+.brand .wm{height:30px;width:auto;display:block}
+.brand small{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.sp{flex:1}
+.tb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--edge);background:var(--slab2);color:var(--ink);padding:8px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);text-decoration:none;white-space:nowrap}
+.tb:hover{background:var(--ink);color:var(--slab)}
+.tb.acc{background:var(--accent);color:var(--onacc)}
+@media (max-width:640px){.brand small,.hide-s{display:none}.top-in{padding:10px 14px}}
+
+/* hero */
+.hero{padding:46px 0 10px}
+.kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acctext);margin:0 0 14px}
+h1{font-size:clamp(44px,8vw,96px);line-height:.86;font-weight:900;font-stretch:condensed;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 20px}
+h1 .hl{background:var(--accent);color:var(--onacc);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dek{font-family:var(--mono);font-size:15px;color:var(--muted);max-width:44em;margin:0 0 26px}
+.toc{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.toc a{display:block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:var(--ink);background:var(--slab);border:2px solid var(--edge);padding:7px 12px;box-shadow:4px 4px 0 var(--shadow)}
+.toc a:hover{background:var(--accent);color:var(--onacc)}
+
+/* sections */
+.sec{background:var(--slab);border:3px solid var(--edge);box-shadow:8px 8px 0 var(--shadow);padding:28px 30px 32px;margin:34px 0 0}
+@media (max-width:640px){.sec{padding:20px 16px 22px}}
+.sec-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--edge);padding-bottom:14px;margin-bottom:20px}
+.num{font-family:var(--mono);font-weight:700;font-size:13px;background:var(--accent);color:var(--onacc);padding:4px 8px;border:2px solid var(--edge)}
+h2{font-size:clamp(30px,4vw,44px);line-height:.9;font-weight:900;font-stretch:condensed;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.sec-h small{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;padding-bottom:4px}
+.lead{font-size:17px;max-width:46em;margin:0 0 22px}
+h3{font-size:21px;line-height:1.1;font-weight:900;font-stretch:condensed;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 6px}
+h4{font-size:22px;font-weight:900;font-stretch:condensed;text-transform:uppercase;margin:30px 0 12px}
+.sec p{margin:0 0 10px}
+.sec ul{margin:0 0 10px;padding-left:20px}
+.sec li{margin:5px 0}
+
+/* step cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid,.grid.two,.grid.four{grid-template-columns:minmax(0,1fr)}}
+.grid>*{min-width:0}
+.card{background:var(--slab2);border:2px solid var(--edge);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{display:flex;align-items:center;gap:10px;margin-top:12px}
+.card h3 .n{flex:none;font-family:var(--mono);font-size:13px;width:28px;height:28px;display:grid;place-items:center;background:var(--accent);color:var(--onacc);border:2px solid var(--edge)}
+.card>p{font-size:15px;margin:0}
+.badge{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:2px solid var(--edge)}
+.badge.best{background:var(--accent);color:var(--onacc)}
+.badge.ok{background:var(--slab);color:var(--ink)}
+.badge.dep{background:transparent;color:var(--ink);border-style:dashed}
+
+/* illustrations: small copies of the app */
+.art{position:relative;min-height:190px;display:flex;align-items:center;justify-content:center;gap:14px;padding:18px;background:var(--bg);border:2px solid var(--edge);overflow:hidden;font-size:12px;line-height:1.3}
+.art.stripes{background-image:repeating-linear-gradient(-45deg,transparent 0 12px,rgba(0,0,0,.06) 12px 24px)}
+.mini{width:100%;max-width:300px;background:var(--slab);border:2px solid var(--edge);box-shadow:5px 5px 0 var(--shadow)}
+.mini .hd{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:2px solid var(--edge);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.mini .hd b{color:var(--acctext)}
+.row{display:flex;align-items:center;gap:7px;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:700;font-size:12px}
+.row:last-child{border-bottom:0}
+.row.on{background:color-mix(in srgb,var(--accent) 18%,var(--slab2));box-shadow:inset 5px 0 0 var(--accent)}
+.row.dim{color:var(--muted);font-weight:400;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+.row .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .w{font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400}
+.cb{flex:none;width:12px;height:12px;border:2px solid var(--line);background:var(--slab2)}
+.cb.on{background:var(--accent);border-color:var(--accent)}
+.fmts{display:inline-flex;flex:none}
+.fmts i{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:700;border:2px solid var(--edge);background:var(--slab);padding:1px 4px}
+.fmts i+i{border-left:0}
+.fmts i.hit{background:var(--accent);color:var(--onacc)}
+.seg{display:inline-flex;border:2px solid var(--edge)}
+.seg i{font-style:normal;font-weight:800;font-size:11px;padding:5px 8px;background:var(--slab2);color:var(--ink)}
+.seg i+i{border-left:2px solid var(--edge)}
+.seg i.on{background:var(--ink);color:var(--slab)}
+.bigbtn{display:inline-block;font-weight:900;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--edge);background:var(--accent);color:var(--onacc);padding:6px 10px;box-shadow:3px 3px 0 var(--shadow);white-space:nowrap}
+.bigbtn.g{background:var(--slab2);color:var(--ink)}
+.ring{outline:2.5px dashed var(--accent);outline-offset:4px;position:relative}
+.cur::after{content:"";position:absolute;right:-14px;bottom:-18px;width:18px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cpath d='M2 2v15l4-4 3 7 3-1.3-3-6.7h6z' fill='%23121314' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
+.dropz{width:100%;max-width:290px;border:3px dashed var(--edge);background:var(--slab2);background-image:repeating-linear-gradient(-45deg,transparent 0 10px,rgba(0,0,0,.05) 10px 20px);padding:20px 14px;text-align:center}
+.dropz b{display:block;font-weight:900;font-stretch:condensed;text-transform:uppercase;font-size:17px;line-height:1;margin-bottom:6px}
+.dropz span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.file{position:relative;flex:none;width:70px;height:90px;background:var(--slab);border:2px solid var(--edge);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-shadow:4px 4px 0 var(--shadow)}
+.file::before{content:"";position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:var(--bg);border-left:2px solid var(--edge);border-bottom:2px solid var(--edge)}
+.file b{font-family:var(--mono);font-size:10px;background:var(--accent);color:var(--onacc);padding:2px 5px;border:2px solid var(--edge)}
+.cap{display:block;text-align:center;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px;max-width:110px;word-break:break-word}
+.arrow{flex:none;font-size:26px;font-weight:900;color:var(--muted)}
+.paper{flex:none;width:120px;background:#F3EEE4;color:#23201C;padding:12px 11px 10px;box-shadow:0 10px 20px rgba(0,0,0,.4);font-family:var(--serif);font-size:7.5px;line-height:1.45;position:relative}
+.paper .pt{text-align:center;font-weight:600;font-size:11px;margin-bottom:2px}
+.paper .pa{text-align:center;font-style:italic;color:#6E675C;margin-bottom:6px}
+.paper p{margin:0 0 4px!important;text-align:justify;text-indent:1em}
+.paper .first{text-indent:0}
+.paper .first::first-letter{float:left;font-size:2.6em;line-height:.8;padding:.05em .08em 0 0;color:#A0472E;font-weight:600}
+.paper .pn{text-align:center;color:#8A8276;margin-top:6px;font-size:7px}
+.paper.big{width:150px}
+.plain{flex:none;width:130px;background:var(--slab2);border:2px solid var(--edge);padding:10px;font-family:var(--mono);font-size:8.5px;line-height:1.55;white-space:pre-wrap;color:var(--ink)}
+.plain em{color:var(--acctext);font-style:normal;font-weight:700}
+.fld{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.fld .in{font-family:var(--mono);font-size:12px;letter-spacing:0;font-weight:400;color:var(--ink);background:var(--bg);border:2px solid var(--edge);padding:4px 8px;min-width:110px}
+.chk{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px}
+
+/* OCR warning */
+.warnsec{border-color:var(--edge);background-image:repeating-linear-gradient(-45deg,var(--accent) 0 16px,var(--edge) 16px 32px);background-size:100% 14px;background-repeat:no-repeat;padding-top:40px}
+.alert{display:flex;gap:16px;align-items:flex-start;background:var(--slab2);border:3px solid var(--edge);border-left:12px solid var(--accent);padding:16px 18px;margin:0 0 22px}
+.alert svg{flex:none;width:40px;height:40px}
+.alert p{margin:0 0 6px;font-size:16px}
+.alert p:last-child{margin:0}
+.scan{flex:none;width:130px;height:170px;background:#d9d2c3;position:relative;box-shadow:0 10px 20px rgba(0,0,0,.4);transform:rotate(-2.5deg);overflow:hidden}
+.scan::before{content:"";position:absolute;inset:14px 12px;background:repeating-linear-gradient(180deg,rgba(40,35,30,.55) 0 3px,transparent 3px 9px);filter:blur(.6px);opacity:.8}
+.scan::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 50%,rgba(0,0,0,.25),transparent 55%),var(--grain);opacity:.9}
+.textpg{flex:none;width:130px;height:170px;background:#F3EEE4;color:#23201C;padding:12px;font-family:var(--serif);font-size:8px;line-height:1.5;box-shadow:0 10px 20px rgba(0,0,0,.4);transform:rotate(1.5deg)}
+.textpg mark{background:#7FB2FF;color:#0b1a33}
+.lbl{display:block;text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
+.lbl.bad{color:var(--warn)}
+.ocr{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+.ocr th,.ocr td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+.ocr th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid var(--edge)}
+.ocr td.m{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.ocr s{color:var(--warn);text-decoration:none;background:color-mix(in srgb,var(--warn) 16%,transparent);padding:0 3px}
+.ocr ins{text-decoration:none;color:var(--acctext);font-weight:700}
+@media (max-width:640px){.ocr td.m{white-space:normal}}
+
+/* tables and tips */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid var(--edge)}
+.tbl td:first-child{font-weight:800;white-space:nowrap}
+@media (max-width:640px){.tbl td:first-child{white-space:normal}}
+.tick{font-family:var(--mono);font-weight:700;color:var(--acctext)}
+.no{color:var(--muted)}
+.tip{background:var(--slab2);border:2px solid var(--edge);border-left:8px solid var(--accent);padding:12px 16px;margin:18px 0 0;font-size:15px}
+.tip p:last-child{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--slab2);border:2px solid var(--edge);padding:16px 18px}
+kbd{font-family:var(--mono);font-size:12px;font-weight:700;border:2px solid var(--edge);border-bottom-width:4px;background:var(--slab);padding:1px 6px}
+.swatches{display:flex;gap:8px}
+.swatches i{width:30px;height:30px;border:2px solid var(--edge);display:block}
+footer{position:relative;z-index:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);padding:36px 20px 50px}
+footer a{color:var(--ink)}
+@media print{.top{position:static;box-shadow:none}body::before{display:none}.sec{box-shadow:none;break-inside:auto}.card,.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a class="brand" href="index.html" aria-label="Open Unbind">
+    <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="var(--accent)"/><g fill="#121314"><rect x="12" y="10" width="11" height="44"/><rect x="26.5" y="10" width="11" height="44"/><rect x="41" y="10" width="11" height="44"/></g></svg>
+    <svg class="wm" viewBox="0 0 274 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h14v50h16V0h14v64H0ZM52 64V0h14l16 34V0h14v64H82L66 30v34ZM104 0h34l10 10v14l-6 8 6 8v14l-10 10H104ZM118 13v12h14V13ZM118 39v12h14V39ZM156 0h14v64H156ZM178 64V0h14l16 34V0h14v64H208L192 30v34ZM230 0h30l14 14v36L260 64H230ZM244 14v36h12l4-4V18l-4-4Z"/></svg>
+    <small>Guide</small>
+  </a>
+  <span class="sp"></span>
+  <a class="tb acc" href="index.html">Open<span class="hide-s"> Unbind</span></a>
+  <button class="tb" type="button" id="theme">Light mode</button>
+</div></div>
+
+<div class="wrap">
+<main>
+  <header class="hero">
+    <p class="kicker">Guide · EPUB · Word · PDF</p>
+    <h1>Get <span class="hl">one story</span> out of a book</h1>
+    <p class="dek">Unbind opens a book, lists its chapters and stories, and saves the one you want as a PDF, plain text, Markdown or web page. It all happens inside your browser: the book stays on your computer.</p>
+    <ul class="toc">
+      <li><a href="#start">Quick start</a></li>
+      <li><a href="#books">Which books work</a></li>
+      <li><a href="#ocr">Scans and OCR</a></li>
+      <li><a href="#find">Find the story</a></li>
+      <li><a href="#save">Save it</a></li>
+      <li><a href="#formats">The four formats</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#problems">Problems</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ quick start ============ -->
+  <section class="sec" id="start">
+    <div class="sec-h"><span class="num">01</span><h2>Quick start</h2><small>one story in three clicks</small></div>
+    <div class="grid">
+      <div class="card">
+        <div class="art"><div class="dropz ring cur"><b>Drop an EPUB, Word or PDF file here</b><span>or click to choose a file</span></div></div>
+        <h3><span class="n">1</span>Open the book</h3>
+        <p>Drag the book onto the page, or click the dashed box and choose it. Unbind reads it and shows its title, author and parts.</p>
+      </div>
+      <div class="card">
+        <div class="art">
+          <div class="mini" style="max-width:170px">
+            <div class="row dim"><span class="cb"></span><span class="t">Part one</span></div>
+            <div class="row"><span class="cb on"></span><span class="t">The raft</span></div>
+            <div class="row on ring cur"><span class="cb on"></span><span class="t">The boy</span></div>
+            <div class="row"><span class="cb on"></span><span class="t">The river</span></div>
+          </div>
+          <div class="paper"><div class="pt">The boy</div><p style="text-indent:0">The boy came down to the river every morning before the others woke.</p><p>He counted the boats and named them.</p></div>
+        </div>
+        <h3><span class="n">2</span>Find the story</h3>
+        <p>Click a row to read it in the preview. Check the first lines: that’s the quickest way to see you have the right one.</p>
+      </div>
+      <div class="card">
+        <div class="art" style="gap:18px">
+          <div class="mini" style="max-width:150px"><div class="row on" style="flex-wrap:wrap"><span class="cb on"></span><span class="t">The boy</span><span class="fmts" style="margin-top:6px"><i class="hit ring cur">pdf</i><i>txt</i><i>md</i><i>html</i></span></div></div>
+          <span class="arrow">→</span>
+          <div><div class="file"><b>.pdf</b></div><span class="cap">02 The boy.pdf</span></div>
+        </div>
+        <h3><span class="n">3</span>Save it</h3>
+        <p>Click <b>pdf</b>, <b>txt</b>, <b>md</b> or <b>html</b> on the story’s row. The file goes to your Downloads folder.</p>
+      </div>
+    </div>
+    <div class="tip"><p>That’s all you need for one story. The rest of this guide is for books that split oddly, scanned PDFs, and saving several stories at once.</p></div>
+  </section>
+
+  <!-- ============ books ============ -->
+  <section class="sec" id="books">
+    <div class="sec-h"><span class="num">02</span><h2>Which books work</h2><small>three kinds of file</small></div>
+    <div class="grid">
+      <div class="card">
+        <div class="art stripes"><div><div class="file"><b>.epub</b></div><span class="cap">ebook</span></div></div>
+        <span class="badge best">Best results</span>
+        <h3>EPUB</h3>
+        <p>The usual ebook format. Unbind uses the book’s own table of contents, so chapters and stories come out with their titles, italics and bold.</p>
+      </div>
+      <div class="card">
+        <div class="art stripes"><div><div class="file"><b>.docx</b></div><span class="cap">Word document</span></div></div>
+        <span class="badge ok">Good</span>
+        <h3>Word</h3>
+        <p>Works best when titles use Word’s Heading styles. Without them, Unbind looks for big or bold lines, or a word you choose.</p>
+      </div>
+      <div class="card">
+        <div class="art stripes"><div><div class="file"><b>.pdf</b></div><span class="cap">PDF</span></div></div>
+        <span class="badge dep">Depends on the PDF</span>
+        <h3>PDF</h3>
+        <p>Works when the PDF has text you can select. Scanned books are pictures of pages: read <a href="#ocr">Scans and OCR</a> before you start. Opening PDFs needs an internet connection.</p>
+      </div>
+    </div>
+    <div class="tip"><p><b>Locked books.</b> Many ebooks from online stores are locked with DRM. Unbind can only open DRM-free files, such as books from publishers that sell them unlocked, your own documents, or public-domain books.</p></div>
+  </section>
+
+  <!-- ============ OCR ============ -->
+  <section class="sec warnsec" id="ocr">
+    <div class="sec-h"><span class="num">03</span><h2>Scans and OCR</h2><small>read this before you use a scanned PDF</small></div>
+    <div class="alert">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 38 36H2z" fill="var(--accent)" stroke="var(--edge)" stroke-width="3" stroke-linejoin="miter"/><rect x="18" y="14" width="4" height="12" fill="#121314"/><rect x="18" y="29" width="4" height="4" fill="#121314"/></svg>
+      <div>
+        <p><b>Text made with OCR often has mistakes.</b> Unbind copies the text exactly as it is in the file, mistakes included, and it can’t tell a misread word from a correct one.</p>
+        <p>Always read the story you saved before you print it, share it or hand it to students.</p>
+      </div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="art" style="gap:30px">
+          <div><div class="textpg"><b style="display:block;text-align:center;font-size:10px;margin-bottom:5px">The boy</b><mark>The boy came down to the river</mark> every morning before the others woke. He counted the boats and named them.</div><span class="lbl">Text PDF</span></div>
+          <div><div class="scan"></div><span class="lbl bad">Scanned PDF</span></div>
+        </div>
+        <h3>Text or pictures?</h3>
+        <p>A scanned book is a stack of photos of its pages. Unbind reads text, so a scan with no text gives the message <b>“This PDF has no selectable text.”</b></p>
+        <p><b>To check:</b> open the PDF in any PDF viewer and try to select a sentence with the mouse. If the words highlight one by one, the PDF has text.</p>
+      </div>
+      <div class="card">
+        <div class="art" style="flex-direction:column;gap:8px">
+          <div class="plain" style="width:240px">modern  → <em>rnodern</em>
+Illinois → <em>1llinois</em>
+niño     → <em>nino</em>
+extraor- → <em>extraor- dinario</em>
+dinario</div>
+        </div>
+        <h3>What OCR does</h3>
+        <p>OCR (optical character recognition) is software that turns photos of pages into text. Many scanned PDFs already went through it, so they open in Unbind, and the words look fine at first sight. Small misreadings hide inside them.</p>
+      </div>
+    </div>
+
+    <h4>Common OCR mistakes to look for</h4>
+    <table class="ocr">
+      <thead><tr><th>Problem</th><th>Example</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Letters that look alike</td><td class="m"><s>rn</s> for m · <s>1</s> or <s>I</s> for l · <s>0</s> for O</td><td>Search the text for strange words, especially names.</td></tr>
+        <tr><td>Accents dropped or changed</td><td class="m">ni<s>n</s>o for niño · <s>e</s> for é</td><td>Check words with á é í ó ú ñ ü.</td></tr>
+        <tr><td>Words split at line ends</td><td class="m">extraor<s>- </s>dinario</td><td>Unbind joins most of them. Look for leftover hyphens.</td></tr>
+        <tr><td>Page numbers and headers in the story</td><td class="m">…the river <s>47 THE BOY</s> and then…</td><td>Unbind removes repeated headers it finds. Delete any that stay.</td></tr>
+        <tr><td>Italics and bold lost</td><td class="m"><s>Ulysses</s> → <ins>Ulysses</ins> in plain type</td><td>Add the emphasis back where it matters, such as titles.</td></tr>
+        <tr><td>Columns, notes or captions mixed in</td><td class="m">two columns read as one line</td><td>Use <b>Page ranges</b> and check the order of the paragraphs.</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><p><b>Best option:</b> if the book exists as an EPUB, use the EPUB. Its text comes from the publisher and needs no OCR.</p><p><b>Only pictures?</b> Run the PDF through an OCR tool first (many PDF apps include one), then open the new PDF in Unbind and check the result.</p></div>
+  </section>
+
+  <!-- ============ find ============ -->
+  <section class="sec" id="find">
+    <div class="sec-h"><span class="num">04</span><h2>Find the story</h2><small>the “List by” options</small></div>
+    <p class="lead">Unbind splits the book in the way that suits the file. If the list looks wrong, try another option under <b>List by</b>. Nothing is lost when you switch.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="art"><div class="mini"><div class="hd">LIST BY <span class="seg" style="margin-left:4px"><i class="on">Contents</i><i>Book files</i></span></div>
+          <div class="row dim"><span class="cb"></span><span class="t">Part one</span><span class="w">heading</span></div>
+          <div class="row"><span class="cb on"></span><span class="t" style="padding-left:10px">The raft</span><span class="w">2,135 w</span></div>
+          <div class="row"><span class="cb on"></span><span class="t" style="padding-left:10px">The boy</span><span class="w">1,083 w</span></div></div></div>
+        <h3>Contents · Bookmarks</h3>
+        <p>The book’s own table of contents (EPUB) or bookmarks (PDF). Try this first: it gives the author’s titles.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="mini"><div class="hd">LIST BY <span class="seg" style="margin-left:4px"><i class="on">Headings</i><i>Big or bold</i></span></div>
+          <div class="row"><span class="cb on"></span><span class="t" style="font-size:14px;font-weight:900">THE RAFT</span></div>
+          <div class="row"><span class="cb on"></span><span class="t" style="font-size:14px;font-weight:900">THE BOY</span></div></div></div>
+        <h3>Headings · Big headings</h3>
+        <p><b>Headings</b> uses Word’s Heading styles. <b>Big headings</b> (PDF) and <b>Big or bold lines</b> (Word) treat large or bold short lines as titles.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="mini" style="padding:12px"><div class="fld">SPLIT WHERE A LINE STARTS WITH <span class="in ring">Chapter</span></div><div class="row" style="margin-top:10px"><span class="cb on"></span><span class="t">Chapter 1. The raft</span></div><div class="row"><span class="cb on"></span><span class="t">Chapter 2. The boy</span></div></div></div>
+        <h3>Starts with…</h3>
+        <p>Type a word, such as <i>Chapter</i> or <i>Capítulo</i>, and press <b>Apply</b>. Every short line that starts with it becomes a title. Capital letters don’t matter.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="mini" style="padding:12px"><div class="fld">PAGES <span class="in ring">12-30, 31-</span></div><div class="row" style="margin-top:10px"><span class="cb on"></span><span class="t">Pages 12–30</span></div><div class="row"><span class="cb on"></span><span class="t">Pages 31–197</span></div></div></div>
+        <h3>Page ranges</h3>
+        <p>PDF only. Type the pages of the story, such as <b>12-30</b>. Separate several stories with commas. <b>31-</b> means page 31 to the end.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="mini"><div class="hd">LIST BY <span class="seg" style="margin-left:4px"><i>Contents</i><i class="on">Book files</i></span></div>
+          <div class="row"><span class="cb on"></span><span class="t">chapter-01</span></div>
+          <div class="row"><span class="cb on"></span><span class="t">chapter-02</span></div></div></div>
+        <h3>Book files</h3>
+        <p>EPUB only. An EPUB is made of several small files, often one per chapter. Use this when the table of contents is missing or wrong.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="mini">
+          <div class="row dim"><span class="cb"></span><span class="t">Cuentos</span><span class="w">heading</span></div>
+          <div class="row"><span class="cb on"></span><span class="t">Opening text</span><span class="w">46 w</span></div>
+          <div class="row"><span class="cb on"></span><span class="t">The raft</span><span class="w">2,135 w</span></div></div></div>
+        <h3>Grey rows and “Opening text”</h3>
+        <p>A grey row marked <b>heading</b> has no text of its own, such as a part title: its text belongs to the rows below. <b>Opening text</b> holds any pages before the first title.</p>
+      </div>
+    </div>
+    <h4>Options for each kind of file</h4>
+    <table class="tbl">
+      <thead><tr><th>File</th><th>Contents / Bookmarks</th><th>Headings</th><th>Big lines</th><th>Starts with…</th><th>Page ranges</th><th>Book files</th></tr></thead>
+      <tbody>
+        <tr><td>EPUB</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="tick">✓</td></tr>
+        <tr><td>Word</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>PDF</td><td class="tick">✓</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ save ============ -->
+  <section class="sec" id="save">
+    <div class="sec-h"><span class="num">05</span><h2>Save it</h2><small>one story, several, or all in one file</small></div>
+    <div class="grid">
+      <div class="card">
+        <div class="art"><div class="mini" style="max-width:250px"><div class="row on"><span class="cb on"></span><span class="t">The boy</span><span class="fmts"><i>pdf</i><i class="hit ring cur">txt</i><i>md</i><i>html</i></span></div><div class="row"><span class="cb on"></span><span class="t">The river</span><span class="fmts"><i>pdf</i><i>txt</i><i>md</i><i>html</i></span></div></div></div>
+        <h3><span class="n">A</span>One story</h3>
+        <p>The four buttons on each row save that story in that format, whatever is selected above.</p>
+      </div>
+      <div class="card">
+        <div class="art" style="flex-direction:column;gap:14px"><div class="fld">FORMAT <span class="seg"><i class="on">.pdf</i><i>.txt</i><i>.md</i><i>.html</i></span><span class="bigbtn ring cur">Download .zip (12)</span></div></div>
+        <h3><span class="n">B</span>Several stories</h3>
+        <p>Tick the stories, choose a format and click <b>Download .zip</b>. You get one folder with a numbered file per story. <b>With text</b> ticks every story; <b>None</b> clears the ticks.</p>
+      </div>
+      <div class="card">
+        <div class="art" style="gap:16px"><span class="bigbtn g ring cur" style="white-space:normal;max-width:110px;text-align:center">Merge into one file</span><span class="arrow">→</span><div><div class="file"><b>.pdf</b></div><span class="cap">Book title.pdf</span></div></div>
+        <h3><span class="n">C</span>All in one file</h3>
+        <p><b>Merge into one file</b> joins the ticked stories into a single file. In a PDF each story starts on a new page; a web page gets a clickable contents list.</p>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:20px">
+      <div class="box">
+        <h3>Add title at top</h3>
+        <p>Puts the story’s title at the start of the file. If the story already begins with its title, Unbind won’t repeat it.</p>
+      </div>
+      <div class="box">
+        <h3>Add author</h3>
+        <p>Puts the author’s name under the title. The box beside it starts with the name found in the book; you can correct it or type another one.</p>
+      </div>
+    </div>
+    <div class="tip"><p><b>File names</b> start with the story’s number in the list, so the files stay in book order: <b>07 The boy.pdf</b>.</p></div>
+  </section>
+
+  <!-- ============ formats ============ -->
+  <section class="sec" id="formats">
+    <div class="sec-h"><span class="num">06</span><h2>The four formats</h2><small>pick the one that fits where the story is going</small></div>
+    <div class="grid four">
+      <div class="card">
+        <div class="art"><div class="paper big"><div class="pt">The boy</div><div class="pa">Ana Pérez</div><p style="text-indent:0">The boy came down to the river every morning before the others woke.</p><p>He counted the boats and named them.</p><div class="pn">1</div></div></div>
+        <h3>.pdf</h3>
+        <p>A5 pages with book-style text and page numbers. For printing, or for reading on a phone or tablet. Needs an internet connection to make.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="plain">The boy
+
+Ana Pérez
+
+The boy came down to the river every morning.
+
+He counted the boats.</div></div>
+        <h3>.txt</h3>
+        <p>Plain text with no formatting. Opens in any app on any device, and pastes cleanly anywhere.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="plain"># The boy
+
+<em>*Ana Pérez*</em>
+
+The boy came down to the <em>*river*</em> every morning.
+
+He counted the boats.</div></div>
+        <h3>.md</h3>
+        <p>Markdown: plain text that keeps headings, <i>italics</i> and <b>bold</b> with simple marks. For note apps, writing tools and text readers.</p>
+      </div>
+      <div class="card">
+        <div class="art"><div class="paper big"><div class="pt">The boy</div><div class="pa">Ana Pérez</div><p class="first">The boy came down to the river every morning before the others woke.</p><p>He counted the boats.</p></div></div>
+        <h3>.html</h3>
+        <p>A web page that opens in any browser, with a drop cap, justified text and a light and dark switch. Easy to send or put online.</p>
+      </div>
+    </div>
+    <div class="tip"><p><b>The preview matches the format:</b> with .pdf or .html chosen it shows the page look; with .txt or .md it shows the plain text you’ll get.</p><p>PDFs use a built-in font that covers Spanish, English and other Western European languages. Letters from other alphabets, such as Greek or Cyrillic, show as <b>?</b>. Use .html, .txt or .md for those.</p></div>
+  </section>
+
+  <!-- ============ settings ============ -->
+  <section class="sec" id="settings">
+    <div class="sec-h"><span class="num">07</span><h2>Settings</h2><small>the buttons at the top of Unbind</small></div>
+    <div class="grid">
+      <div class="card">
+        <div class="art"><span class="bigbtn g">Español</span><span class="bigbtn g">English</span></div>
+        <h3>Language</h3>
+        <p>Unbind starts in English or Spanish, following your browser. The language button switches, and Unbind remembers your choice.</p>
+      </div>
+      <div class="card">
+        <div class="art"><span class="bigbtn g">Light mode</span><span class="bigbtn g">Dark mode</span></div>
+        <h3>Light and dark</h3>
+        <p>Unbind starts dark. The theme button switches to light. This guide follows the same choice.</p>
+      </div>
+      <div class="card">
+        <div class="art" style="flex-direction:column"><div class="swatches"><i style="background:#CCFF00"></i><i style="background:#8B9BFF"></i><i style="background:#FFC72C"></i><i style="background:#3DD9F0"></i><i style="background:#FF4F9A"></i></div><p style="margin:10px 0 0;font-family:var(--mono);font-size:12px"><kbd>Alt</kbd> + <kbd>T</kbd></p></div>
+        <h3>Accent colour</h3>
+        <p>Five colours: neon lime, periwinkle, hazard yellow, electric cyan and hot magenta. Click the small square button or press <kbd>Alt</kbd> + <kbd>T</kbd> to go to the next one.</p>
+      </div>
+    </div>
+    <div class="tip"><p><b>Your book stays with you.</b> Unbind runs inside your browser and sends the book nowhere. The internet is only used to load the tools that open and make PDFs.</p></div>
+  </section>
+
+  <!-- ============ problems ============ -->
+  <section class="sec" id="problems">
+    <div class="sec-h"><span class="num">08</span><h2>If something goes wrong</h2></div>
+    <table class="tbl">
+      <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>“This PDF has no selectable text”</td><td>The PDF is a scan. Run it through an OCR tool first, then check the text carefully. See <a href="#ocr">Scans and OCR</a>.</td></tr>
+        <tr><td>“This EPUB is DRM-protected”</td><td>The book is locked by the store that sold it. Unbind only opens DRM-free books.</td></tr>
+        <tr><td>“Couldn’t load the PDF reader” or “PDF maker”</td><td>Opening PDFs and saving as .pdf need an internet connection. EPUB and Word files, and the other formats, work offline.</td></tr>
+        <tr><td>A story is cut in two, or two stories are joined</td><td>Try another option under <b>List by</b>. For PDFs, <b>Page ranges</b> always works if you know the pages.</td></tr>
+        <tr><td>The list has many grey rows</td><td>The book’s contents include titles with no text of their own, such as part titles or cover words. Ignore them: the stories are the white rows.</td></tr>
+        <tr><td>Strange words or missing accents</td><td>The text came from OCR. Correct the words in the saved file before you use it.</td></tr>
+        <tr><td>Page numbers or the book title appear inside the story</td><td>Unbind removes headers that repeat on many pages. Delete the ones that stay in the saved file.</td></tr>
+        <tr><td>The title appears twice</td><td>Untick <b>Add title at top</b>.</td></tr>
+        <tr><td><b>?</b> instead of some letters in a PDF</td><td>Those letters are outside the PDF font. Save the story as .html, .txt or .md instead.</td></tr>
+        <tr><td>Nothing happens when you drop a file</td><td>Unbind opens .epub, .docx and .pdf files. Older Word files (.doc) need to be saved as .docx first.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</div>
+
+<footer>Unbind · by Jerónimo Visñovezky · <a href="index.html">Open Unbind</a></footer>
+
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  function label(){b.textContent=r.dataset.theme==='light'?'Dark mode':'Light mode'}
+  label();
+  b.addEventListener('click',function(){var t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('unbind-theme',t)}catch(e){}label()});
+})();
+</script>
+</body>
+</html>
