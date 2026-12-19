@@ -87,7 +87,8 @@ a.theme{text-decoration:none;display:inline-flex;align-items:center}
 .authin{font-family:var(--mono);font-size:13px;padding:6px 9px;border:2px solid var(--edge);border-radius:0;background:var(--bg);color:var(--ink);width:200px;box-shadow:inset 2px 2px 0 var(--shadow)}
 .authin:focus{outline:none;border-color:var(--accent)}
 .authin:disabled{opacity:.45}
-.fixn{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.fixn{font-family:var(--mono);font-size:10.5px;font-weight:400;opacity:.75;margin-left:5px}
+.fixn:empty{display:none}
 .export{margin-left:auto;display:flex;align-items:stretch;gap:0}
 .export .label{align-self:center;margin-right:8px}
 .export .seg{border-right:0}
@@ -192,7 +193,13 @@ footer{margin-top:40px;border-top:3px solid var(--edge);padding-top:12px;font-fa
         <label class="chk"><input type="checkbox" id="addAuthor"> <span data-i18n="Add author">Add author</span></label>
         <input type="text" id="authorName" class="authin" placeholder="Author name" data-i18n-ph="Author name" autocomplete="off" spellcheck="false">
       </div>
-      <label class="chk" id="fixWrap"><input type="checkbox" id="fixLines"> <span data-i18n="Fix broken lines">Fix broken lines</span> <span class="fixn" id="fixCount"></span></label>
+      <div class="group" id="fixWrap"><span class="label" data-i18n="OCR fix">OCR fix</span>
+        <div class="seg" id="fixSeg">
+          <button type="button" data-v="off" data-i18n="Off">Off</button>
+          <button type="button" data-v="safe"><span data-i18n="Safe">Safe</span><span class="fixn" id="fixSafeN"></span></button>
+          <button type="button" data-v="aggr"><span data-i18n="Aggressive">Aggressive</span><span class="fixn" id="fixAggrN"></span></button>
+        </div>
+      </div>
       <div class="export">
         <span class="label" data-i18n="Format">Format</span>
         <div class="seg" id="fmtSeg">
@@ -274,7 +281,7 @@ const ES={
 'This PDF has no selectable text (it may be scanned images). Unbind can’t read it.':'Este PDF no tiene texto seleccionable (puede ser escaneado). Unbind no puede leerlo.',
 'This PDF is password-protected.':'Este PDF tiene contraseña.','This PDF couldn’t be read.':'No se pudo leer este PDF.',
 'Couldn’t load the PDF maker. Exporting PDFs needs an internet connection.':'No se pudo cargar el generador de PDF. Exportar a PDF necesita conexión a internet.',
-'Guide':'Guía','Fix broken lines':'Unir líneas cortadas','Joins lines that were cut in the middle of a sentence, as in many scanned or OCR books.':'Une líneas que quedaron cortadas en medio de una oración, como pasa en muchos libros escaneados o con OCR.','Working…':'Preparando…',' - selection':' - selección','Couldn’t open this file.':'No se pudo abrir este archivo.','Preview':'Vista previa'
+'Guide':'Guía','OCR fix':'Corrección OCR','Off':'No','Safe':'Seguro','Aggressive':'Agresivo','Keep the text exactly as it is in the file.':'Deja el texto tal como está en el archivo.','Join only lines clearly cut in the middle of a sentence. Poems and lists stay as they are.':'Une solo las líneas claramente cortadas en medio de una oración. Las poesías y las listas quedan como están.','Rebuild paragraphs in prose books full of cut lines. Poems, lists and tables get flattened: leave it off for those.':'Rearma los párrafos en libros en prosa llenos de líneas cortadas. Las poesías, listas y tablas se aplanan: para esos dejalo apagado.','Working…':'Preparando…',' - selection':' - selección','Couldn’t open this file.':'No se pudo abrir este archivo.','Preview':'Vista previa'
 };
 let LANG=(()=>{try{const s=localStorage.getItem('unbind-lang');if(s==='en'||s==='es')return s}catch(e){}
   return ((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('es')?'es':'en'})();
@@ -410,7 +417,7 @@ function showMsg(t,info){const m=$('#msg');m.textContent=t;m.classList.toggle('h
 
 /* ---------- Load EPUB ---------- */
 let book=null;
-const state={fixLines:false,fixUser:null,fixCount:0,mode:'toc',fmt:'pdf',addTitle:true,addAuthor:false,author:'',current:-1,chapters:[],inputs:{word:'',pages:''}};
+const state={fixMode:'off',lineLen:0,mode:'toc',fmt:'pdf',addTitle:true,addAuthor:false,author:'',current:-1,chapters:[],inputs:{word:'',pages:''}};
 
 async function loadEpub(zip,base){
   // DRM check (font obfuscation is fine)
@@ -518,7 +525,7 @@ async function loadFile(file){
     }
     if(book&&book.coverUrl) URL.revokeObjectURL(book.coverUrl);
     b.title=cleanTitle(b.title);
-    state.inputs={word:'',pages:''}; state.fixUser=null;
+    state.inputs={word:'',pages:''}; state.fixMode='off';
     book=b; state.mode=b.mode; state.current=-1; state.author=b.author||'';
     showMsg(''); render();
   }catch(err){
@@ -878,6 +885,7 @@ function mkChapter(title,depth,frags){
 const SKIP=new Set(['script','style','head','title','img','svg','image','video','audio','object','iframe','math','noscript','template','nav']);
 const BLOCK=new Set(['p','div','section','article','aside','header','footer','main','figure','figcaption','ul','ol','dl','dt','dd','table','tr','pre','address','center','body','html','tbody','thead']);
 function toBlocks(frags,md){
+  const heads=new Set();
   const blocks=[]; let cur='', bullet='';
   const take=()=>{let t=cur.replace(/[ \t\r\n\f\u00a0]+/g,' ').replace(/ *\u2028 */g,'\u2028').trim().replace(/^\u2028+|\u2028+$/g,'');cur='';return t};
   const push=(t,q)=>{
@@ -901,7 +909,7 @@ function toBlocks(frags,md){
     if(/^h[1-6]$/.test(tag)){
       flush(q); for(const c of n.childNodes)walk(c,q);
       const t=take().replace(/\u2028/g,' ');
-      if(t){blocks.push(q+(md?'#'.repeat(+tag[1])+' ':'')+t);bullet=''}
+      if(t){blocks.push(q+(md?'#'.repeat(+tag[1])+' ':'')+t);heads.add(blocks.length-1);bullet=''}
       return;
     }
     if(tag==='blockquote'){flush(q);const q2=md?q+'> ':q;for(const c of n.childNodes)walk(c,q2);flush(q2);return}
@@ -926,6 +934,7 @@ function toBlocks(frags,md){
     for(const c of n.childNodes)walk(c,q);
   }
   for(const f of frags){walk(f,'');flush('')}
+  blocks.heads=heads;
   return blocks;
 }
 const norm=s=>s.replace(/^[#>\-\s]+/,'').replace(/[\\*_]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
@@ -946,32 +955,60 @@ function canJoin(a,b){
   return /^[«“"(¿¡]?\p{Ll}/u.test(pb);
 }
 function joinPair(a,b){return /\p{L}-$/u.test(a)&&/^\p{Ll}/u.test(b)?a.slice(0,-1)+b:a+' '+b}
-function fixBlocks(blocks){
-  const out=[]; let n=0;
-  for(const b of blocks){
-    if(out.length&&canJoin(out[out.length-1],b)){out[out.length-1]=joinPair(out[out.length-1],b);n++}
+/* Aggressive: treats every break as a cut line unless there is proof of a paragraph end. */
+const TERMEND=/[.!?…"”»’)\]]$/;
+function aggrBreak(a,b,L){
+  if(!a||!b||isSpecial(a)||isSpecial(b)) return true;
+  const pa=plainOf(a), pb=plainOf(b);
+  if(!pa||!pb||isHeaderish(pa)||isHeaderish(pb)) return true;
+  if(/^[—–-]\s?\S|^[«“"]/.test(pb)) return true;               // dialogue or quote opens a paragraph
+  if(/\s\.$/.test(pa)&&/^\p{Ll}/u.test(pb)) return false;        // stray " ." from OCR
+  if(!TERMEND.test(pa)) return false;                           // no closing mark: cut line
+  if(/^\p{Ll}/u.test(pb)) return false;                          // closing mark but next starts lowercase
+  const full=L&&pa.length>=L*0.8&&pa.length<=L*1.25;             // line as wide as the page
+  return !full;
+}
+function fixBlocks(blocks,mode){
+  const out=[]; let n=0, last=null, lastHead=false; const H=blocks.heads||new Set();
+  blocks.forEach((b,i)=>{
+    const head=H.has(i);
+    const join=out.length&&!head&&!lastHead&&(mode==='aggr'?!aggrBreak(last,b,state.lineLen):canJoin(last,b));
+    if(join){out[out.length-1]=joinPair(out[out.length-1],b);n++}
     else out.push(b);
-  }
+    last=b; lastHead=head;
+  });
   return {blocks:out,n};
 }
-function detectBroken(chs){
-  let cand=0, breaks=0;
+function lineLength(chs){
+  const lens=[];
   for(const ch of chs){
     if(!ch.words) continue;
     const bl=ch.cache.btxt||(ch.cache.btxt=toBlocks(ch.frags,false));
-    for(let i=1;i<bl.length;i++){breaks++;if(canJoin(bl[i-1],bl[i]))cand++}
+    const H=bl.heads||new Set();
+    bl.forEach((b,i)=>{const p=plainOf(b);if(!H.has(i)&&p.length>=20&&!isSpecial(b)&&!isHeaderish(p))lens.push(p.length)});
   }
-  return {cand,on:cand>=5&&cand/Math.max(1,breaks)>=0.08};
+  if(lens.length<8) return 0;
+  lens.sort((x,y)=>x-y);
+  return lens[Math.floor(lens.length*0.75)];
+}
+function countFixes(chs){
+  let safe=0, aggr=0;
+  for(const ch of chs){
+    if(!ch.words) continue;
+    const bl=ch.cache.btxt||(ch.cache.btxt=toBlocks(ch.frags,false));
+    safe+=fixBlocks(bl,'safe').n; aggr+=fixBlocks(bl,'aggr').n;
+  }
+  return {safe,aggr};
 }
 
 function toText(ch,fmt,addTitle,withAuthor){
   const au=withAuthor?authorName():'';
-  const fix=!!state.fixLines;
-  const k=fmt+(addTitle?'+t':'')+(au?'+a:'+au:'')+(fix?'+f':'');
+  const fix=state.fixMode!=='off'?state.fixMode:'';
+  const k=fmt+(addTitle?'+t':'')+(au?'+a:'+au:'')+(fix?'+f'+fix+state.lineLen:'');
   if(ch.cache[k]!=null) return ch.cache[k];
   const md=fmt==='md';
   const blocks=ch.cache['b'+fmt]||(ch.cache['b'+fmt]=toBlocks(ch.frags,md));
-  let out=fix?fixBlocks(blocks).blocks:[...blocks];
+  let out=fix?fixBlocks(blocks,fix).blocks:[...blocks];
   if(addTitle){
     const t=norm(ch.title), f=out[0]?norm(out[0]):'';
     const reT=new RegExp('(^|[^\\p{L}\\p{N}])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}\\p{N}])','u');
@@ -1258,11 +1295,12 @@ function render(){
   $('#bAuthor').textContent=book.author?t('by {0}',book.author):'';
   const cv=$('#cover'); if(book.coverUrl){cv.src=book.coverUrl;cv.classList.remove('hidden')}else cv.classList.add('hidden');
   const res=buildChapters(); state.waiting=res===null; state.chapters=res||[];
-  const det=detectBroken(state.chapters); state.fixCount=det.cand;
-  state.fixLines=state.fixUser!==null?state.fixUser:det.on;
-  $('#fixLines').checked=state.fixLines;
-  $('#fixCount').textContent=det.cand?'('+fmtNum(det.cand)+')':'';
-  $('#fixWrap').title=t('Joins lines that were cut in the middle of a sentence, as in many scanned or OCR books.');
+  state.lineLen=lineLength(state.chapters);
+  const fc=countFixes(state.chapters);
+  $('#fixSafeN').textContent=fc.safe?fmtNum(fc.safe):'';
+  $('#fixAggrN').textContent=fc.aggr?fmtNum(fc.aggr):'';
+  for(const b of $('#fixSeg').children){b.classList.toggle('on',b.dataset.v===state.fixMode);
+    b.title=t({off:'Keep the text exactly as it is in the file.',safe:'Join only lines clearly cut in the middle of a sentence. Poems and lists stay as they are.',aggr:'Rebuild paragraphs in prose books full of cut lines. Poems, lists and tables get flattened: leave it off for those.'}[b.dataset.v])}
   const withText=state.chapters.filter(c=>c.words), words=withText.reduce((a,c)=>a+c.words,0);
   const kindName={epub:'EPUB',docx:t('Word file'),pdf:'PDF'}[book.kind];
   const partKey=(state.mode==='files'?'{0} file':'{0} part')+(withText.length===1?'':'s')+' with text';
@@ -1335,7 +1373,7 @@ function updateButtons(){
 /* ---------- Events ---------- */
 $('#modeSeg').onclick=e=>{const v=e.target.dataset.v;if(v&&v!==state.mode&&!e.target.disabled){state.mode=v;state.current=-1;render()}};
 $('#fmtSeg').onclick=e=>{const v=e.target.dataset.v;if(v&&v!==state.fmt){state.fmt=v;for(const b of $('#fmtSeg').children)b.classList.toggle('on',b.dataset.v===v);renderList();renderPreview()}};
-$('#fixLines').onchange=e=>{state.fixUser=e.target.checked;state.fixLines=e.target.checked;renderPreview()};
+$('#fixSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===state.fixMode)return;state.fixMode=b.dataset.v;for(const x of $('#fixSeg').children)x.classList.toggle('on',x===b);renderPreview()};
 $('#addTitle').onchange=e=>{state.addTitle=e.target.checked;renderPreview()};
 $('#addAuthor').onchange=e=>{state.addAuthor=e.target.checked;$('#authorName').disabled=!state.addAuthor;if(state.addAuthor)$('#authorName').focus();renderPreview()};
 $('#authorName').oninput=e=>{state.author=e.target.value;renderPreview()};
