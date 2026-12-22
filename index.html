@@ -254,7 +254,7 @@ const ES={
 'Click a chapter to preview it.':'Hacé clic en un capítulo para verlo.','Open another file':'Abrir otro archivo','drop it here or click':'soltalo acá o hacé clic',
 'EPUB and Word files work offline. Opening PDFs and exporting to PDF need an internet connection (to load the PDF tools). DRM-protected books can’t be opened.':'Los archivos EPUB y Word funcionan sin conexión. Abrir PDF y exportar a PDF necesita internet (para cargar las herramientas de PDF). Los libros con DRM no se pueden abrir.',
 'Contents':'Índice','Book files':'Archivos del libro','Headings':'Títulos','Big or bold lines':'Líneas grandes o en negrita','Starts with…':'Empieza con…',
-'Bookmarks':'Marcadores','Big headings':'Títulos grandes','Page ranges':'Rangos de páginas',
+'Bookmarks':'Marcadores','Big headings':'Títulos grandes','Page ranges':'Rangos de páginas','Whole file':'Todo el archivo',
 'This PDF has no bookmarks':'Este PDF no tiene marcadores','This file uses no Heading styles':'Este archivo no usa estilos de título','Not available for this book':'No disponible para este libro',
 'Split where a line starts with':'Dividir donde una línea empieza con','Pages':'Páginas','e.g. Chapter':'p. ej. Capítulo','e.g. 1-12, 13-30, 31-':'p. ej. 1-12, 13-30, 31-',
 'Not case-sensitive. Each matching line becomes a title.':'No distingue mayúsculas. Cada línea que coincida pasa a ser un título.',
@@ -526,7 +526,7 @@ async function loadFile(file){
     if(book&&book.coverUrl) URL.revokeObjectURL(book.coverUrl);
     b.title=cleanTitle(b.title);
     state.inputs={word:'',pages:''}; state.fixMode='off';
-    book=b; state.mode=b.mode; state.current=-1; state.author=b.author||'';
+    book=b; state.mode=b.mode==='big'&&!bigLines().length?'whole':b.mode; state.current=-1; state.author=b.author||'';
     showMsg(''); render();
   }catch(err){
     console.error(err);
@@ -635,7 +635,7 @@ async function loadDocx(zip,base){
   if(!d.body.children.length) throw new Error(t('This Word file has no text.'));
   const hasHeads=!!d.body.querySelector('h1,h2,h3,h4,h5,h6');
   return {kind:'docx',title,author,coverUrl:null,spine:[{path:'doc',doc:d}],bodySize:weightedMedian(sizes)||defSz,
-    modes:[{v:'headings',label:'Headings',off:!hasHeads},{v:'big',label:'Big or bold lines'},{v:'word',label:'Starts with…'}],
+    modes:[{v:'headings',label:'Headings',off:!hasHeads},{v:'big',label:'Big or bold lines'},{v:'word',label:'Starts with…'},{v:'whole',label:'Whole file'}],
     mode:hasHeads?'headings':'big'};
 }
 
@@ -761,7 +761,7 @@ async function loadPdf(buf,base){
     const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85)); if(blob) coverUrl=URL.createObjectURL(blob);
   }catch(e){}
   return {kind:'pdf',title,author,coverUrl,spine:[{path:'doc',doc:d}],bodySize:body,outline,pageCount:N,
-    modes:[{v:'outline',label:'Bookmarks',off:!outline.length},{v:'big',label:'Big headings'},{v:'word',label:'Starts with…'},{v:'pages',label:'Page ranges'}],
+    modes:[{v:'outline',label:'Bookmarks',off:!outline.length},{v:'big',label:'Big headings'},{v:'word',label:'Starts with…'},{v:'pages',label:'Page ranges'},{v:'whole',label:'Whole file'}],
     mode:outline.length?'outline':'big'};
 }
 
@@ -822,20 +822,23 @@ function fromItems(items){
 
 /* Word & PDF split modes. Returns chapters, or null when the mode needs input. */
 const shortTitle=t=>{t=clean(t);return t.length>90?t.slice(0,87).replace(/\s+\S*$/,'')+'…':t};
+function bigLines(){
+  return [...book.spine[0].doc.body.children].filter(e=>{
+    if(/^h\d$/i.test(e.tagName)) return true;
+    const t=clean(e.textContent); if(t.length>100||!/\p{L}/u.test(t)) return false;
+    return +e.dataset.size>=book.bodySize*1.15||(book.kind==='docx'&&e.dataset.bold==='1'&&!/[.,;]$/.test(t));
+  });
+}
 function synthChapters(){
-  const d=book.spine[0].doc, els=[...d.body.children], m=state.mode, bs=book.bodySize;
+  const d=book.spine[0].doc, els=[...d.body.children], m=state.mode;
   const item=(el,depth,title)=>({title:shortTitle(title??el.textContent),depth,si:0,el,key:+el.dataset.ord});
+  if(m==='whole') return [mkChapter(book.title,0,extract({si:0,el:null},null))];
   let items=[];
   if(m==='headings'){
     const hs=els.filter(e=>/^h\d$/i.test(e.tagName)), min=Math.min(...hs.map(e=>+e.tagName[1]));
     items=hs.map(e=>item(e,+e.tagName[1]-min));
   }else if(m==='big'){
-    const isHead=e=>/^h\d$/i.test(e.tagName);
-    const cand=els.filter(e=>{
-      if(isHead(e)) return true;
-      const t=clean(e.textContent); if(t.length>100||!/\p{L}/u.test(t)) return false;
-      return +e.dataset.size>=bs*1.15||(book.kind==='docx'&&e.dataset.bold==='1'&&!/[.,;]$/.test(t));
-    });
+    const cand=bigLines();
     const sizes=[...new Set(cand.map(e=>Math.round(+e.dataset.size)))].sort((a,b)=>b-a);
     items=cand.map(e=>item(e,Math.min(sizes.indexOf(Math.round(+e.dataset.size)),2)));
   }else if(m==='word'){
@@ -1030,7 +1033,7 @@ function numbered(){
   let n=0; const pad=String(state.chapters.filter(c=>c.words).length).length<2?2:String(state.chapters.filter(c=>c.words).length).length;
   return state.chapters.map(c=>c.words?String(++n).padStart(pad,'0'):null);
 }
-function fileName(i,fmt=state.fmt){const num=numbered()[i];return (num?num+' ':'')+safeName(state.chapters[i].title)+'.'+fmt}
+function fileName(i,fmt=state.fmt){const num=state.mode==='whole'?null:numbered()[i];return (num?num+' ':'')+safeName(state.chapters[i].title)+'.'+fmt}
 function save(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
