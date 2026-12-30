@@ -26,8 +26,9 @@ You can also tick several stories and download them as a .zip, or merge them int
 
 ## Features
 
-- Uses the book's own table of contents or bookmarks, or splits by headings, big or bold lines, a word you choose, or page ranges
+- Uses the book's own table of contents or bookmarks, or splits by headings, big or bold lines, a word you choose, or page ranges, or keeps the whole file in one piece
 - Preview of each story before you save it
+- OCR fix joins lines cut in the middle of a sentence: **Safe** for any book, **Aggressive** for prose only
 - Optional title and author at the top of each file
 - PDF export in A5 with book-style text and page numbers
 - HTML export as a reading page with a drop cap and a light and dark switch

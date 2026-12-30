@@ -46,6 +46,7 @@ a.theme{text-decoration:none;display:inline-flex;align-items:center}
 
 .drop{margin:34px 0;border:3px dashed var(--edge);padding:60px 24px;text-align:center;cursor:pointer;transition:.12s;background:var(--slab2);background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(0,0,0,.05) 14px 28px)}
 .drop.over,.drop:hover{border-color:var(--accent);background-color:var(--slab)}
+.drop:focus-visible,.t:focus-visible{outline:3px solid var(--acctext);outline-offset:3px}
 .drop strong{display:block;font-size:28px;font-weight:900;font-stretch:condensed;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:8px}
 .drop span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .drop.small{padding:14px;margin:30px 0 0}
@@ -168,7 +169,7 @@ footer{margin-top:40px;border-top:3px solid var(--edge);padding-top:12px;font-fa
   </header>
 
   <input type="file" id="file" accept=".epub,.docx,.pdf,application/epub+zip,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-  <div class="drop" id="drop">
+  <div class="drop" id="drop" role="button" tabindex="0">
     <strong data-i18n="Drop an EPUB, Word or PDF file here">Drop an EPUB, Word or PDF file here</strong>
     <span data-i18n="or click to choose a file. Nothing is uploaded; it all stays in your browser.">or click to choose a file. Nothing is uploaded; it all stays in your browser.</span>
   </div>
@@ -235,7 +236,7 @@ footer{margin-top:40px;border-top:3px solid var(--edge);padding-top:12px;font-fa
       </aside>
     </div>
 
-    <div class="drop small" id="drop2"><strong data-i18n="Open another file">Open another file</strong><span data-i18n="drop it here or click">drop it here or click</span></div>
+    <div class="drop small" id="drop2" role="button" tabindex="0"><strong data-i18n="Open another file">Open another file</strong><span data-i18n="drop it here or click">drop it here or click</span></div>
   </section>
 
   <footer data-i18n="EPUB and Word files work offline. Opening PDFs and exporting to PDF need an internet connection (to load the PDF tools). DRM-protected books can’t be opened.">EPUB and Word files work offline. Opening PDFs and exporting to PDF need an internet connection (to load the PDF tools). DRM-protected books can’t be opened.</footer>
@@ -250,7 +251,7 @@ const ES={
 'or click to choose a file. Nothing is uploaded; it all stays in your browser.':'o hacé clic para elegirlo. No se sube nada: todo queda en tu navegador.',
 'List by':'Dividir por','Add title at top':'Agregar título','Add author':'Agregar autor','Author name':'Nombre del autor',
 'Format':'Formato','Download .zip':'Descargar .zip','Download .zip ({0})':'Descargar .zip ({0})','Apply':'Aplicar',
-'Select':'Elegir','All':'Todos','None':'Ninguno','With text':'Con texto','Merge into one file':'Unir en un archivo',
+'Select':'Elegir','None':'Ninguno','With text':'Con texto','Merge into one file':'Unir en un archivo',
 'Click a chapter to preview it.':'Hacé clic en un capítulo para verlo.','Open another file':'Abrir otro archivo','drop it here or click':'soltalo acá o hacé clic',
 'EPUB and Word files work offline. Opening PDFs and exporting to PDF need an internet connection (to load the PDF tools). DRM-protected books can’t be opened.':'Los archivos EPUB y Word funcionan sin conexión. Abrir PDF y exportar a PDF necesita internet (para cargar las herramientas de PDF). Los libros con DRM no se pueden abrir.',
 'Contents':'Índice','Book files':'Archivos del libro','Headings':'Títulos','Big or bold lines':'Líneas grandes o en negrita','Starts with…':'Empieza con…',
@@ -263,6 +264,7 @@ const ES={
 'Type the page ranges above and press Apply.':'Escribí los rangos de páginas arriba y tocá Aplicar.',
 'No line starts with that. Try another word.':'Ninguna línea empieza así. Probá otra palabra.',
 'Those pages have no text.':'Esas páginas no tienen texto.',
+'Write the pages as numbers, for example 1-12, 13-30.':'Escribí las páginas con números, por ejemplo 1-12, 13-30.',
 'Nothing found with this method. Try another option under “List by”.':'No se encontró nada con este método. Probá otra opción en “Dividir por”.',
 'Word file':'Archivo de Word','{0} pages':'{0} páginas','{0} part with text':'{0} parte con texto','{0} parts with text':'{0} partes con texto',
 '{0} file with text':'{0} archivo con texto','{0} files with text':'{0} archivos con texto','{0} words':'{0} palabras','by {0}':'de {0}',
@@ -281,7 +283,7 @@ const ES={
 'This PDF has no selectable text (it may be scanned images). Unbind can’t read it.':'Este PDF no tiene texto seleccionable (puede ser escaneado). Unbind no puede leerlo.',
 'This PDF is password-protected.':'Este PDF tiene contraseña.','This PDF couldn’t be read.':'No se pudo leer este PDF.',
 'Couldn’t load the PDF maker. Exporting PDFs needs an internet connection.':'No se pudo cargar el generador de PDF. Exportar a PDF necesita conexión a internet.',
-'Guide':'Guía','OCR fix':'Corrección OCR','Off':'No','Safe':'Seguro','Aggressive':'Agresivo','Keep the text exactly as it is in the file.':'Deja el texto tal como está en el archivo.','Join only lines clearly cut in the middle of a sentence. Poems and lists stay as they are.':'Une solo las líneas claramente cortadas en medio de una oración. Las poesías y las listas quedan como están.','Rebuild paragraphs in prose books full of cut lines. Poems, lists and tables get flattened: leave it off for those.':'Rearma los párrafos en libros en prosa llenos de líneas cortadas. Las poesías, listas y tablas se aplanan: para esos dejalo apagado.','Working…':'Preparando…',' - selection':' - selección','Couldn’t open this file.':'No se pudo abrir este archivo.','Preview':'Vista previa'
+'Guide':'Guía','OCR fix':'Corrección OCR','Off':'No','Safe':'Seguro','Aggressive':'Agresivo','Keep the text exactly as it is in the file.':'Deja el texto tal como está en el archivo.','Join only lines clearly cut in the middle of a sentence. Poems and lists stay as they are.':'Une solo las líneas claramente cortadas en medio de una oración. Las poesías y las listas quedan como están.','Rebuild paragraphs in prose books full of cut lines. Poems, lists and tables get flattened: leave it off for those.':'Rearma los párrafos en libros en prosa llenos de líneas cortadas. Las poesías, listas y tablas se aplanan: para esos dejalo apagado.','Working…':'Preparando…',' - selection':' - selección','Couldn’t open this file.':'No se pudo abrir este archivo.'
 };
 let LANG=(()=>{try{const s=localStorage.getItem('unbind-lang');if(s==='en'||s==='es')return s}catch(e){}
   return ((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('es')?'es':'en'})();
@@ -320,7 +322,7 @@ document.addEventListener('keydown',e=>{
   document.getElementById('accBtn').onclick=()=>setAccent(ACC+1);
   setAccent(ACC);
   document.getElementById('themeBtn').onclick=()=>set(root.dataset.theme==='light'?'dark':'light');
-  document.getElementById('langBtn').onclick=()=>{LANG=LANG==='en'?'es':'en';try{localStorage.setItem('unbind-lang',LANG)}catch(e){};applyLang();setAccent(ACC);if(typeof book!=='undefined'&&book)render()};
+  document.getElementById('langBtn').onclick=()=>{LANG=LANG==='en'?'es':'en';try{localStorage.setItem('unbind-lang',LANG)}catch(e){};applyLang();setAccent(ACC);if(typeof book!=='undefined'&&book)render(true)};
 })();
 
 const $=s=>document.querySelector(s);
@@ -404,8 +406,8 @@ function parseDoc(s){
   return d;
 }
 function resolve(base,rel){
-  rel=rel.split('#')[0]; if(!rel) return base;
-  const parts=(base.slice(0,base.lastIndexOf('/')+1)+rel).split('/'), out=[];
+  rel=rel.split(/[?#]/)[0]; if(!rel) return base;
+  const parts=(rel[0]==='/'?rel:base.slice(0,base.lastIndexOf('/')+1)+rel).split('/'), out=[];
   for(const p of parts){if(p==='..')out.pop();else if(p!=='.'&&p!=='')out.push(p)}
   return out.map(p=>{try{return decodeURIComponent(p)}catch(e){return p}}).join('/');
 }
@@ -420,6 +422,8 @@ let book=null;
 const state={fixMode:'off',lineLen:0,mode:'toc',fmt:'pdf',addTitle:true,addAuthor:false,author:'',current:-1,chapters:[],inputs:{word:'',pages:''}};
 
 async function loadEpub(zip,base){
+  // "/ch1.xhtml" means the top of the book, but some books mean the current folder
+  const locate=(from,h)=>{const a=resolve(from,h);if(h[0]!=='/'||zip.has(a))return a;const b=resolve(from,h.replace(/^\/+/,''));return zip.has(b)?b:a};
   // DRM check (font obfuscation is fine)
   if(zip.has('META-INF/encryption.xml')){
     const ex=parseXML(await zip.text('META-INF/encryption.xml'));
@@ -444,7 +448,7 @@ async function loadEpub(zip,base){
   const author=tags(meta,'creator').map(e=>clean(e.textContent)).filter(Boolean).join(', ');
 
   const manifest=new Map();
-  for(const it of tags(opf,'item')) manifest.set(it.getAttribute('id'),{href:resolve(opfPath,it.getAttribute('href')||''),type:it.getAttribute('media-type')||'',props:it.getAttribute('properties')||''});
+  for(const it of tags(opf,'item')) manifest.set(it.getAttribute('id'),{href:locate(opfPath,it.getAttribute('href')||''),type:it.getAttribute('media-type')||'',props:it.getAttribute('properties')||''});
 
   // cover
   let coverUrl=null, coverItem=[...manifest.values()].find(m=>/cover-image/.test(m.props));
@@ -472,7 +476,7 @@ async function loadEpub(zip,base){
       const kids=[...li.children].filter(c=>c.localName!=='ol');
         const a=kids.find(c=>c.localName==='a')||kids.map(c=>c.getElementsByTagNameNS('*','a')[0]).find(Boolean)||kids.find(c=>c.localName==='span');
       const href=a&&a.getAttribute('href');
-      if(a) toc.push({title:clean(a.textContent),href:href?resolve(navItem.href,href):null,frag:href?frag(href):'',depth});
+      if(a) toc.push({title:clean(a.textContent),href:href?locate(navItem.href,href):null,frag:href?frag(href):'',depth});
       const sub=[...li.children].find(c=>c.localName==='ol'); if(sub) walk(sub,depth+1);
     }};
     const ol=nav&&[...nav.getElementsByTagNameNS('*','ol')][0];
@@ -488,7 +492,7 @@ async function loadEpub(zip,base){
       const walk=(el,depth)=>{for(const np of [...el.children].filter(c=>c.localName==='navPoint')){
         const t=np.getElementsByTagNameNS('*','text')[0], c=np.getElementsByTagNameNS('*','content')[0];
         const src=c&&c.getAttribute('src');
-        toc.push({title:clean(t&&t.textContent),href:src?resolve(ncxItem.href,src):null,frag:src?frag(src):'',depth});
+        toc.push({title:clean(t&&t.textContent),href:src?locate(ncxItem.href,src):null,frag:src?frag(src):'',depth});
         walk(np,depth+1);
       }};
       if(navMap) walk(navMap,0);
@@ -656,9 +660,11 @@ const TERMINAL=/[.!?…:;"”»’)\]]\s*$/;
 async function loadPdf(buf,base){
   showMsg(t('Loading the PDF reader…'),true);
   await ensurePdfjs();
-  let pdf;
-  try{pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise}
-  catch(e){throw new Error(/password/i.test(e.name+e.message)?t('This PDF is password-protected.'):t('This PDF couldn’t be read.'))}
+  const task=window.pdfjsLib.getDocument({data:new Uint8Array(buf)});
+  try{return await readPdf(await task.promise.catch(e=>{throw new Error(/password/i.test(e.name+e.message)?t('This PDF is password-protected.'):t('This PDF couldn’t be read.'))}),base)}
+  finally{task.destroy().catch(()=>{})} // frees the memory the PDF reader used
+}
+async function readPdf(pdf,base){
   const N=pdf.numPages, pages=[];
   for(let pn=1;pn<=N;pn++){
     if(pn%5===1) showMsg(t('Reading page {0} of {1}…',pn,N),true);
@@ -854,10 +860,12 @@ function synthChapters(){
     }).filter(Boolean);
   }else if(m==='pages'){
     const spec=state.inputs.pages.trim(); if(!spec) return null;
-    const out=[];
+    const out=[]; state.badPages=true;
     for(const part of spec.split(/[,;]+/)){
       const r=part.trim().match(/^(\d+)\s*(?:[-–—]\s*(\d*))?$/); if(!r) continue;
-      const a=+r[1], b=r[2]===undefined?a:(r[2]===''?book.pageCount:+r[2]);
+      state.badPages=false;
+      const a=Math.max(1,+r[1]), b=Math.min(book.pageCount,r[2]===undefined?+r[1]:(r[2]===''?book.pageCount:+r[2]));
+      if(a>b) continue;
       const start=els.find(e=>+e.dataset.page>=a&&+e.dataset.page<=b); if(!start) continue;
       const end=els.find(e=>+e.dataset.page>b)||null;
       out.push(mkChapter(a===b?t('Page {0}',a):t('Pages {0}–{1}',a,b),0,extract({si:0,el:start},end?{si:0,el:end}:null)));
@@ -887,13 +895,28 @@ function mkChapter(title,depth,frags){
 /* ---------- HTML → text / markdown ---------- */
 const SKIP=new Set(['script','style','head','title','img','svg','image','video','audio','object','iframe','math','noscript','template','nav']);
 const BLOCK=new Set(['p','div','section','article','aside','header','footer','main','figure','figcaption','ul','ol','dl','dt','dd','table','tr','pre','address','center','body','html','tbody','thead']);
+/* Bold and italics travel as invisible marks and turn into asterisks only where the style changes,
+   so neighbouring pieces with the same style become one. */
+const MARK={'*':['\ufdd0','\ufdd1'],'**':['\ufdd2','\ufdd3']};
+function writeMarks(t){
+  let out='', i=0, b=0, wasI=false, wasB=false;
+  const sync=()=>{if(!!b!==wasB)out+='**';if(!!i!==wasI)out+='*';wasB=!!b;wasI=!!i};
+  for(const c of t){
+    if(c==='\ufdd0')i++;else if(c==='\ufdd1')i--;else if(c==='\ufdd2')b++;else if(c==='\ufdd3')b--;
+    else{sync();out+=c}
+  }
+  sync(); return out;
+}
+/* Plain text that looks like Markdown ("- Hola", "1984. ", "# ") gets a backslash.
+   Typed lists ("1. ", "120. ") stay lists, and a line of only dashes stays a scene break. */
+const plainStart=(l,k)=>k===0&&/^-{3,}$/.test(l)?l:l.replace(/^(?=#{1,6}(\s|$)|>|[-+](\s|$)|[-=]{2,}$)/,'\\').replace(/^(\d{4,})(?=[.)](\s|$))/,'$1\\');
 function toBlocks(frags,md){
   const heads=new Set();
   const blocks=[]; let cur='', bullet='';
   const take=()=>{let t=cur.replace(/[ \t\r\n\f\u00a0]+/g,' ').replace(/ *\u2028 */g,'\u2028').trim().replace(/^\u2028+|\u2028+$/g,'');cur='';return t};
   const push=(t,q)=>{
     if(!t) return;
-    if(md) t=t.replace(/\*\*\*\*|(?<!\*)\*\*(?!\*)/g,m=>m.length===4?'':m);
+    if(md) t=writeMarks(t).split('\u2028').map(plainStart).join('\u2028');
     const lines=t.split('\u2028'), first=q+bullet;
     blocks.push(first+lines[0]+lines.slice(1).map(l=>(md?'  \n':'\n')+q+l).join(''));
     bullet='';
@@ -912,7 +935,7 @@ function toBlocks(frags,md){
     if(/^h[1-6]$/.test(tag)){
       flush(q); for(const c of n.childNodes)walk(c,q);
       const t=take().replace(/\u2028/g,' ');
-      if(t){blocks.push(q+(md?'#'.repeat(+tag[1])+' ':'')+t);heads.add(blocks.length-1);bullet=''}
+      if(t){blocks.push(q+(md?'#'.repeat(+tag[1])+' '+writeMarks(t):t));heads.add(blocks.length-1);bullet=''}
       return;
     }
     if(tag==='blockquote'){flush(q);const q2=md?q+'> ':q;for(const c of n.childNodes)walk(c,q2);flush(q2);return}
@@ -928,7 +951,7 @@ function toBlocks(frags,md){
       for(const c of n.childNodes)walk(c,q);
       if(blocks.length===bc&&cur.length>=start){
         const m=cur.slice(start).match(/^([\s\u2028]*)([\s\S]*?)([\s\u2028]*)$/);
-        if(m&&m[2]) cur=cur.slice(0,start)+m[1]+m[2].split('\u2028').map(seg=>{const k=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return k[2]?k[1]+mk+k[2]+mk+k[3]:seg}).join('\u2028')+m[3];
+        if(m&&m[2]) cur=cur.slice(0,start)+m[1]+m[2].split('\u2028').map(seg=>{const k=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);return k[2]?k[1]+MARK[mk][0]+k[2]+MARK[mk][1]+k[3]:seg}).join('\u2028')+m[3];
       }
       return;
     }
@@ -940,7 +963,7 @@ function toBlocks(frags,md){
   blocks.heads=heads;
   return blocks;
 }
-const norm=s=>s.replace(/^[#>\-\s]+/,'').replace(/[\\*_]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const norm=s=>s.replace(/[\\*_]/g,'').replace(/^[#>\-\s]+/,'').replace(/\s+/g,' ').trim().toLowerCase();
 const authorName=()=>state.addAuthor?clean(state.author):'';
 const bylineMd=a=>'*'+a.replace(/([\\*_])/g,'\\$1')+'*';
 /* ---------- Fix broken lines ----------
@@ -948,7 +971,7 @@ const bylineMd=a=>'*'+a.replace(/([\\*_])/g,'\\$1')+'*';
    A is a long line, and neither is a heading, list item, quote or page header. */
 const plainOf=b=>b.replace(/[\\*_]/g,'').replace(/\s+/g,' ').trim();
 const ENDMARK=/[.!?…:;"”»’)\]]$/;
-function isSpecial(b){return /^(#|>|- |\d+[.)] |\* \* \*|---)/.test(b)}
+function isSpecial(b){return /^(\\?(#|>|- |---)|\d+\\?[.)] |\* \* \*)/.test(b)}
 function isHeaderish(p){return p.length<60&&(p===p.toUpperCase()&&/\p{L}/u.test(p)||/^\W*\d+\W*$/.test(p)||/\d+\s*$/.test(p)&&p===p.toUpperCase())}
 function canJoin(a,b){
   if(!a||!b||isSpecial(a)||isSpecial(b)) return false;
@@ -971,8 +994,15 @@ function aggrBreak(a,b,L){
   const full=L&&pa.length>=L*0.8&&pa.length<=L*1.25;             // line as wide as the page
   return !full;
 }
-function fixBlocks(blocks,mode){
-  const out=[]; let n=0, last=null, lastHead=false; const H=blocks.heads||new Set();
+function looksLikeTitle(block,title){ // the block is the title, or the title plus a few letters
+  const t=norm(title), f=norm(block);
+  const reT=new RegExp('(^|[^\\p{L}\\p{N}])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}\\p{N}])','u');
+  return !!f&&(f===t||(t.length>=4&&f.length<t.length+25&&reT.test(f)));
+}
+function fixBlocks(blocks,mode,title){
+  const out=[]; let n=0, last=null, lastHead=false; const H=new Set(blocks.heads);
+  // a title kept as a normal paragraph is not a cut line, unless it is as wide as the page or the sentence goes on
+  if(blocks.length>1&&looksLikeTitle(blocks[0],title)&&!(state.lineLen&&plainOf(blocks[0]).length>=state.lineLen*0.8)&&!/^[«“"(¿¡]?\p{Ll}/u.test(plainOf(blocks[1]))) H.add(0);
   blocks.forEach((b,i)=>{
     const head=H.has(i);
     const join=out.length&&!head&&!lastHead&&(mode==='aggr'?!aggrBreak(last,b,state.lineLen):canJoin(last,b));
@@ -999,7 +1029,7 @@ function countFixes(chs){
   for(const ch of chs){
     if(!ch.words) continue;
     const bl=ch.cache.btxt||(ch.cache.btxt=toBlocks(ch.frags,false));
-    safe+=fixBlocks(bl,'safe').n; aggr+=fixBlocks(bl,'aggr').n;
+    safe+=fixBlocks(bl,'safe',ch.title).n; aggr+=fixBlocks(bl,'aggr',ch.title).n;
   }
   return {safe,aggr};
 }
@@ -1011,11 +1041,9 @@ function toText(ch,fmt,addTitle,withAuthor){
   if(ch.cache[k]!=null) return ch.cache[k];
   const md=fmt==='md';
   const blocks=ch.cache['b'+fmt]||(ch.cache['b'+fmt]=toBlocks(ch.frags,md));
-  let out=fix?fixBlocks(blocks,fix).blocks:[...blocks];
+  let out=fix?fixBlocks(blocks,fix,ch.title).blocks:[...blocks];
   if(addTitle){
-    const t=norm(ch.title), f=out[0]?norm(out[0]):'';
-    const reT=new RegExp('(^|[^\\p{L}\\p{N}])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}\\p{N}])','u');
-    const dup=f&&(f===t||(t.length>=4&&f.length<t.length+25&&reT.test(f)));
+    const dup=!!out[0]&&looksLikeTitle(out[0],ch.title);
     if(!dup) out.unshift(md?'# '+ch.title.replace(/([\\*_])/g,'\\$1'):ch.title);
     else if(md&&!/^#/.test(out[0])) out[0]='# '+out[0].replace(/^\*\*([\s\S]*)\*\*$/,'$1');
   }
@@ -1050,10 +1078,16 @@ async function run(fn,busy){
   try{await fn()}catch(e){console.error(e);showMsg(e.message||t('Export failed.'))}
   finally{btns.forEach(b=>{delete b.dataset.busy});if(busy)$('#mergeBtn').textContent=t('Merge into one file');updateButtons()}
 }
-function downloadOne(i,fmt=state.fmt){return run(async()=>{
+const saving=new Set();
+const once=fn=>e=>{if(e.detail<2)fn()}; // ignores the second click of a double click
+function downloadOne(i,fmt=state.fmt){
+  const key=fmt+' '+i; if(saving.has(key)) return;
+  saving.add(key);
+  return run(async()=>{
   if(fmt==='pdf'){const d=await pdfFor([i],false);save(d.output('blob'),fileName(i,fmt));return}
   save(textBlob(textFor(i,fmt),fmt),fileName(i,fmt));
-})}
+  }).finally(()=>saving.delete(key));
+}
 function downloadZip(){return run(async()=>{
   const sel=selectedIdx(); if(!sel.length) return;
   const folder=safeName(book.title,60), enc=new TextEncoder(), files=[];
@@ -1140,10 +1174,22 @@ async function pdfFor(idxs,merged){
     if(cur.length) words.push(cur);
     const ww=w=>w.reduce((s,p)=>{font(p.b,p.i,size);return s+doc.getTextWidth(p.t)},0);
     font(false,false,size); const sp=doc.getTextWidth(' ');
+    // a word wider than the line (a long web address) is cut into pieces, each on its own line
+    const fit=words.flatMap(w=>{
+      const lim=width-firstIndent; if(ww(w)<=lim) return [w];
+      const pieces=[[]]; let pw=0;
+      for(const p of w){font(p.b,p.i,size);for(const c of p.t){
+        const cw=doc.getTextWidth(c); if(pw+cw>lim){pieces.push([]);pw=0}
+        const last=pieces[pieces.length-1], tail=last[last.length-1];
+        if(tail&&tail.b===p.b&&tail.i===p.i) tail.t+=c; else last.push({...p,t:c});
+        pw+=cw;
+      }}
+      pieces.forEach((x,k)=>{x.cut=k>0}); return pieces;
+    });
     const lines=[]; let line=[], lw=0, maxW=width-firstIndent;
-    for(const w of words){
+    for(const w of fit){
       const wd=ww(w);
-      if(line.length&&lw+sp+wd>maxW){lines.push({words:line,width:lw,max:maxW});line=[];lw=0;maxW=width}
+      if(line.length&&(w.cut||lw+sp+wd>maxW)){lines.push({words:line,width:lw,max:maxW});line=[];lw=0;maxW=width}
       line.push({w,wd}); lw+=(line.length>1?sp:0)+wd;
     }
     if(line.length) lines.push({words:line,width:lw,max:maxW,last:true});
@@ -1175,7 +1221,7 @@ async function pdfFor(idxs,merged){
       }
       if(bl.type==='by'){
         font(false,true,11); ensure(LEAD*3);
-        y-= bi>0?8:0;
+        y-= bi>0&&y>MT?8:0;
         for(const ln of doc.splitTextToSize(pdfSafe(bl.text),W)){y+=13;doc.text(ln,PW/2,y,{align:'center'})}
         y+=LEAD*1.2-1; afterHead=true; return;
       }
@@ -1292,12 +1338,14 @@ set(t);b.onclick=function(){set(r.getAttribute('data-theme')==='light'?'dark':'l
 }
 
 /* ---------- Render ---------- */
-function render(){
+function render(keepTicks){
   $('#drop').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#bTitle').textContent=book.title;
   $('#bAuthor').textContent=book.author?t('by {0}',book.author):'';
   const cv=$('#cover'); if(book.coverUrl){cv.src=book.coverUrl;cv.classList.remove('hidden')}else cv.classList.add('hidden');
-  const res=buildChapters(); state.waiting=res===null; state.chapters=res||[];
+  const res=buildChapters(); state.waiting=res===null;
+  if(keepTicks&&res) res.forEach((c,i)=>{if(state.chapters[i])c.selected=state.chapters[i].selected});
+  state.chapters=res||[];
   state.lineLen=lineLength(state.chapters);
   const fc=countFixes(state.chapters);
   $('#fixSafeN').textContent=fc.safe?fmtNum(fc.safe):'';
@@ -1326,12 +1374,13 @@ function render(){
   $('#addAuthor').checked=state.addAuthor; $('#authorName').value=state.author; $('#authorName').disabled=!state.addAuthor;
   renderList(); renderPreview(); updateButtons();
 }
+const onPress=fn=>e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)fn()}}; // keyboard click
 function renderList(){
   const nums=numbered(), ol=$('#list'); ol.innerHTML='';
   if(!state.chapters.length){
     const n=document.createElement('li');n.className='nolist';
     n.textContent=t(state.waiting?(state.mode==='word'?'Type a word or phrase above and press Apply.':'Type the page ranges above and press Apply.')
-      :state.mode==='word'?'No line starts with that. Try another word.':state.mode==='pages'?'Those pages have no text.':'Nothing found with this method. Try another option under “List by”.');
+      :state.mode==='word'?'No line starts with that. Try another word.':state.mode==='pages'?(state.badPages?'Write the pages as numbers, for example 1-12, 13-30.':'Those pages have no text.'):'Nothing found with this method. Try another option under “List by”.');
     ol.append(n);return;
   }
   state.chapters.forEach((c,i)=>{
@@ -1343,8 +1392,9 @@ function renderList(){
     const tt=document.createElement('span'); tt.className='t'; tt.textContent=c.title; tt.style.paddingLeft=(c.depth*18)+'px';
     const w=document.createElement('span'); w.className='w'; w.textContent=c.words?t('{0} w',fmtNum(c.words)):t('heading');
     li.append(cb,num,tt,w);
-    if(c.words){const box=document.createElement('span');box.className='dls';for(const f of ['pdf','txt','md','html']){const d=document.createElement('button');d.className='dl';d.type='button';d.textContent=f;d.title=t('Download as .{0}',f);d.onclick=e=>{e.stopPropagation();downloadOne(i,f)};box.append(d)}li.append(box)}
+    if(c.words){const box=document.createElement('span');box.className='dls';for(const f of ['pdf','txt','md','html']){const d=document.createElement('button');d.className='dl';d.type='button';d.textContent=f;d.title=t('Download as .{0}',f);d.onclick=e=>{e.stopPropagation();if(e.detail<2)downloadOne(i,f)};box.append(d)}li.append(box)}
     li.onclick=()=>{state.current=i;[...ol.children].forEach((x,j)=>x.classList.toggle('cur',j===i));renderPreview()};
+    tt.tabIndex=0; tt.setAttribute('role','button'); tt.onkeydown=onPress(li.onclick);
     ol.append(li);
   });
 }
@@ -1359,7 +1409,7 @@ function renderPreview(){
   if(!c.words){pm.textContent=t('no text');const n=document.createElement('div');n.className='none';n.textContent=t('This entry is only a heading (for example a part title). Its text belongs to the entries below it.');p.append(n);return}
   pm.innerHTML='';
   pm.append(t('{0} words',fmtNum(c.words))+'  ');
-  const b=document.createElement('button');b.className='dl';b.type='button';b.textContent=t('Download {0}',fileName(state.current));b.onclick=()=>downloadOne(state.current);pm.append(b);
+  const b=document.createElement('button');b.className='dl';b.type='button';b.textContent=t('Download {0}',fileName(state.current));b.onclick=once(()=>downloadOne(state.current));pm.append(b);
   if(state.fmt==='pdf'||state.fmt==='html'){
     const pg=document.createElement('div'); pg.className=state.fmt==='pdf'?'paper nocap':'paper'; if(book.lang) pg.lang=book.lang;
     pg.innerHTML=storyHtml(state.current,false); p.append(pg);
@@ -1382,8 +1432,8 @@ $('#addAuthor').onchange=e=>{state.addAuthor=e.target.checked;$('#authorName').d
 $('#authorName').oninput=e=>{state.author=e.target.value;renderPreview()};
 $('#selNone').onclick=()=>{state.chapters.forEach(c=>c.selected=false);renderList();updateButtons()};
 $('#selText').onclick=()=>{state.chapters.forEach(c=>c.selected=c.words>0);renderList();updateButtons()};
-$('#zipBtn').onclick=downloadZip;
-$('#mergeBtn').onclick=downloadMerged;
+$('#zipBtn').onclick=once(downloadZip);
+$('#mergeBtn').onclick=once(downloadMerged);
 const fileIn=$('#file');
 fileIn.onchange=()=>{if(fileIn.files[0])loadFile(fileIn.files[0]);fileIn.value=''};
 const applySplit=()=>{state.inputs[state.mode]=$('#splitInput').value;state.current=-1;render()};
@@ -1391,6 +1441,7 @@ $('#splitApply').onclick=applySplit;
 $('#splitInput').onkeydown=e=>{if(e.key==='Enter')applySplit()};
 for(const d of [$('#drop'),$('#drop2')]){
   d.onclick=()=>fileIn.click();
+  d.onkeydown=onPress(d.onclick);
   d.ondragover=e=>{e.preventDefault();d.classList.add('over')};
   d.ondragleave=()=>d.classList.remove('over');
   d.ondrop=e=>{e.preventDefault();e.stopPropagation();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f)loadFile(f)};

@@ -158,7 +158,7 @@ h4{font-size:22px;font-weight:900;font-stretch:condensed;text-transform:uppercas
 .tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
 .tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid var(--edge)}
 .tbl td:first-child{font-weight:800;white-space:nowrap}
-@media (max-width:640px){.tbl td:first-child{white-space:normal}}
+@media (max-width:640px){.tbl{display:block;overflow-x:auto}.tbl td:first-child{white-space:normal}}
 .tick{font-family:var(--mono);font-weight:700;color:var(--acctext)}
 .no{color:var(--muted)}
 .tip{background:var(--slab2);border:2px solid var(--edge);border-left:8px solid var(--accent);padding:12px 16px;margin:18px 0 0;font-size:15px}
@@ -356,13 +356,14 @@ dinario</div>
 </div>
 <h4 data-es="Opciones para cada tipo de archivo">Options for each kind of file</h4>
 <table class="tbl">
-<thead><tr><th data-es="Archivo">File</th><th data-es="Índice / Marcadores">Contents / Bookmarks</th><th data-es="Títulos">Headings</th><th data-es="Líneas grandes">Big lines</th><th data-es="Empieza con…">Starts with…</th><th data-es="Rangos de páginas">Page ranges</th><th data-es="Archivos del libro">Book files</th></tr></thead>
+<thead><tr><th data-es="Archivo">File</th><th data-es="Índice / Marcadores">Contents / Bookmarks</th><th data-es="Títulos">Headings</th><th data-es="Líneas grandes">Big lines</th><th data-es="Empieza con…">Starts with…</th><th data-es="Rangos de páginas">Page ranges</th><th data-es="Archivos del libro">Book files</th><th data-es="Todo el archivo">Whole file</th></tr></thead>
 <tbody>
-<tr><td>EPUB</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="tick">✓</td></tr>
-<tr><td>Word</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td></tr>
-<tr><td>PDF</td><td class="tick">✓</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td></tr>
+<tr><td>EPUB</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="tick">✓</td><td class="no">–</td></tr>
+<tr><td>Word</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td><td class="no">–</td><td class="tick">✓</td></tr>
+<tr><td>PDF</td><td class="tick">✓</td><td class="no">–</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="no">–</td><td class="tick">✓</td></tr>
 </tbody>
 </table>
+<div class="tip"><p data-es="&lt;b&gt;Todo el archivo&lt;/b&gt; deja el documento de Word o el PDF en una sola pieza. Usalo cuando el archivo ya es un solo cuento. Unbind también lo elige solo cuando no encuentra títulos."><b>Whole file</b> keeps the Word document or PDF in one piece. Use it when the file is already a single story. Unbind also picks it by itself when it finds no titles.</p></div>
 </section>
 <!-- ============ save ============ -->
 <section class="sec" id="save">
