@@ -151,6 +151,7 @@ footer{margin-top:40px;border-top:3px solid var(--edge);padding-top:12px;font-fa
   .export{margin-left:0}
 }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1065,6 +1066,7 @@ function fileName(i,fmt=state.fmt){const num=state.mode==='whole'?null:numbered(
 function save(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  window.umami?.track('unbind-export');
 }
 const MIME={md:'text/markdown',txt:'text/plain',html:'text/html'};
 const textBlob=(s,fmt=state.fmt)=>new Blob([s],{type:MIME[fmt]+';charset=utf-8'});
